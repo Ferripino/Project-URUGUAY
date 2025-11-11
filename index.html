@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="INTERGIFT - Compra tarjetas de regalo digitales de Steam, PlayStation, Xbox, Roblox, Nintendo, Apple iTunes y Razer Gold. Entrega instantánea.">
+    <meta name="keywords" content="tarjetas de regalo digitales, comprar gift cards, tarjetas de juegos, steam, playstation, xbox, roblox">
+    <meta name="author" content="INTERGIFT">
+    <meta property="og:title" content="INTERGIFT - Tarjetas de Regalo Digitales">
+    <meta property="og:description" content="Compra tarjetas de regalo digitales de tus marcas favoritas con entrega instantánea.">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>INTERGIFT.com - Tarjetas de Regalo Digitales | Compra Gift Cards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #00d9ff;
+            --accent: #ff006e;
+            --dark-bg: #0a0e27;
+            --dark-card: #141829;
+            --text-light: #ffffff;
+            --text-muted: #b0b8c1;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        /* Hero Animated Background */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1117 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0,217,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px 20px;
+        }
+        
+        .logo-futuristic {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d9ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn-cta {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #000;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+        }
+        
+        /* Updated navbar with scroll behavior and responsive layout */
+        .navbar-blur {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .navbar-blur.scrolled {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+        
+        /* Mobile menu styling - fixed position overlay */
+        #mobileMenu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 280px;
+            height: 100vh;
+            background: rgba(20, 24, 41, 0.98);
+            backdrop-filter: blur(10px);
+            transition: left 0.4s ease-in-out;
+            z-index: 60;
+            padding: 80px 20px 20px;
+            overflow-y: auto;
+            border-right: 1px solid rgba(0, 217, 255, 0.2);
+        }
+        
+        #mobileMenu.active {
+            left: 0;
+        }
+        
+        /* Mobile menu overlay behind the menu */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 55;
+        }
+        
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--dark-card);
+            border-radius: 12px;
+            margin-top: 12px;
+            z-index: 50;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            min-width: 200px;
+        }
+        
+        .dropdown-trigger:hover .dropdown-menu,
+        .dropdown-trigger:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            background: var(--dark-card);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+        
+        /* Product card images now fill container completely */
+        .card-image {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(255, 0, 110, 0.1));
+            overflow: hidden;
+        }
+        
+        .card-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), transparent);
+            pointer-events: none;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(0, 217, 255, 0.03) 10px,
+                    rgba(0, 217, 255, 0.03) 20px
+                );
+            pointer-events: none;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section {
+            padding: 80px 20px;
+            position: relative;
+        }
+        
+        /* Mobile menu close button */
+        .mobile-menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 65;
+        }
+
+        .mobile-menu-close:hover {
+            color: var(--primary);
+        }
+
+        /* Custom breakpoints for logo positioning */
+        
+        /* Para pantallas menores a 770px - logo centrado */
+        @media (max-width: 770px) {
+            .logo-futuristic {
+                font-size: 32px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .desktop-nav {
+                display: none !important;
+            }
+            
+            .mobile-nav-toggle {
+                display: block !important;
+            }
+        }
+        
+        /* Para pantallas entre 771px y 1010px - logo centrado */
+        @media (min-width: 771px) and (max-width: 1010px) {
+            .logo-futuristic {
+                font-size: 36px;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .desktop-nav {
+                display: none !important;
+            }
+            
+            .mobile-nav-toggle {
+                display: block !important;
+            }
+            
+            /* Ajustar el contenedor del navbar para el logo centrado */
+            .navbar-container {
+                position: relative;
+            }
+        }
+        
+        /* Para pantallas mayores a 1010px - logo a la izquierda */
+        @media (min-width: 1011px) {
+            .logo-futuristic {
+                font-size: 48px;
+                margin-right: auto;
+                position: static;
+                transform: none;
+            }
+            
+            .mobile-nav-toggle {
+                display: none !important;
+            }
+            
+            .desktop-nav {
+                display: flex !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile menu overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar-blur sticky top-0 z-50 py-4 transition-all duration-300">
+        <div class="navbar-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Mobile: left hamburger menu -->
+            <button id="mobileMenuToggle" class="mobile-nav-toggle text-white text-xl hover:text-cyan-400 transition z-60">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Logo - centrado hasta 1010px, luego a la izquierda -->
+            <a href="index.html" class="logo-futuristic">INTERGIFT.com</a>
+            
+            <!-- Navigation Desktop -->
+            <div class="desktop-nav items-center gap-8 text-sm ml-8">
+                <a href="index.html" class="hover:text-cyan-400 transition">Inicio</a>
+                
+                <!-- Dropdown Comprar -->
+                <div class="dropdown-trigger relative">
+                    <button class="hover:text-cyan-400 transition flex items-center gap-2">
+                        Comprar
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <div class="dropdown-menu p-4 space-y-3">
+                        <a href="product-listing.html?category=steam" class="block hover:text-cyan-400 transition text-sm">Steam Gift Cards</a>
+                        <a href="product-listing.html?category=playstation" class="block hover:text-cyan-400 transition text-sm">PlayStation Gift Cards</a>
+                        <a href="product-listing.html?category=xbox" class="block hover:text-cyan-400 transition text-sm">Xbox Gift Cards</a>
+                        <a href="product-listing.html?category=razer" class="block hover:text-cyan-400 transition text-sm">Razer Gold</a>
+                        <a href="product-listing.html?category=roblox" class="block hover:text-cyan-400 transition text-sm">Roblox Gift Cards</a>
+                        <a href="product-listing.html?category=nintendo" class="block hover:text-cyan-400 transition text-sm">Nintendo eShop</a>
+                        <a href="product-listing.html?category=apple" class="block hover:text-cyan-400 transition text-sm">Apple iTunes</a>
+                    </div>
+                </div>
+                
+                <a href="#faq" class="hover:text-cyan-400 transition">Preguntas Frecuentes</a>
+                <a href="#nosotros" class="hover:text-cyan-400 transition">Nosotros</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition">Contáctanos</a>
+            </div>
+            
+            <!-- Cart button on right -->
+            <button id="cartButton" class="relative hover:text-cyan-400 transition p-2 z-60" aria-label="Carrito">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span id="cartBadge" class="cart-badge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu - slides from left with animation -->
+    <div id="mobileMenu" class="mobile-nav">
+        <button class="mobile-menu-close" onclick="closeMobileMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="space-y-6 mt-8">
+            <a href="index.html" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Inicio</a>
+            
+            <div class="border-b border-slate-700 pb-4">
+                <h3 class="text-cyan-400 font-semibold mb-3 text-lg">Comprar</h3>
+                <div class="space-y-3 ml-4">
+                    <a href="product-listing.html?category=steam" class="block hover:text-cyan-400 transition py-2">Steam Gift Cards</a>
+                    <a href="product-listing.html?category=playstation" class="block hover:text-cyan-400 transition py-2">PlayStation Gift Cards</a>
+                    <a href="product-listing.html?category=xbox" class="block hover:text-cyan-400 transition py-2">Xbox Gift Cards</a>
+                    <a href="product-listing.html?category=razer" class="block hover:text-cyan-400 transition py-2">Razer Gold</a>
+                    <a href="product-listing.html?category=roblox" class="block hover:text-cyan-400 transition py-2">Roblox Gift Cards</a>
+                    <a href="product-listing.html?category=nintendo" class="block hover:text-cyan-400 transition py-2">Nintendo eShop</a>
+                    <a href="product-listing.html?category=apple" class="block hover:text-cyan-400 transition py-2">Apple iTunes</a>
+                </div>
+            </div>
+            
+            <a href="#faq" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Preguntas Frecuentes</a>
+            <a href="#nosotros" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Nosotros</a>
+            <a href="contact.html" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Contáctanos</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('img/fondo-principal.jpg');">
+        <div class="hero-content">
+            <div class="logo-futuristic">INTERGIFT</div>
+            <h1>Obtén tu Código ahora</h1>
+            <p>Y comienza a disfrutar de tus juegos favoritos</p>
+            <a href="#catalogo" class="btn-cta">Ver Catálogo</a>
+        </div>
+    </section>
+
+    <!-- Gift Card Catalog Section -->
+    <section class="section py-16" id="catalogo">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-4 text-center">Nuestras Tarjetas de Regalo</h2>
+            <p class="text-center text-slate-400 mb-16 max-w-2xl mx-auto">Compra tarjetas de regalo digitales de los mejores juegos y plataformas. Entrega instantánea a tu email.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Steam -->
+                <div class="card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl" onclick="window.location.href='product-listing.html?category=steam'">
+                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
+                        <img src="img/steam.png" alt="Steam Gift Card" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Steam Gift Card</h3>
+                        <p class="text-slate-400 text-sm mb-4">Desde $5 hasta $100</p>
+                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
+                            Comprar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PlayStation -->
+                <div class="card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl" onclick="window.location.href='product-listing.html?category=playstation'">
+                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
+                        <img src="img/playstation.png" alt="PlayStation Gift Card" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">PlayStation Gift Cards</h3>
+                        <p class="text-slate-400 text-sm mb-4">Desde $5 hasta $100</p>
+                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
+                            Comprar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Xbox -->
+                <div class="card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl" onclick="window.location.href='product-listing.html?category=xbox'">
+                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
+                        <img src="img/xbox.png" alt="Xbox Gift Card" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Xbox Gift Cards</h3>
+                        <p class="text-slate-400 text-sm mb-4">Desde $5 hasta $100</p>
+                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
+                            Comprar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Razer Gold -->
+                <div class="card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl" onclick="window.location.href='product-listing.html?category=razer'">
+                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
+                        <img src="img/razer.png" alt="Razer Gold" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Razer Gold</h3>
+                        <p class="text-slate-400 text-sm mb-4">Desde $5 hasta $100</p>
+                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
+                            Comprar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Roblox -->
+                <div class="card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl" onclick="window.location.href='product-listing.html?category=roblox'">
+                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
+                        <img src="img/roblox.png" alt="Roblox Gift Card" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Roblox Gift Cards</h3>
+                        <p class="text-slate-400 text-sm mb-4">Desde $5 hasta $100</p>
+                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
+                            Comprar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nintendo -->
+                <div class="card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl" onclick="window.location.href='product-listing.html?category=nintendo'">
+                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
+                        <img src="img/nintendo.png" alt="Nintendo eShop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Nintendo eShop</h3>
+                        <p class="text-slate-400 text-sm mb-4">Desde $5 hasta $100</p>
+                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
+                            Comprar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Apple iTunes -->
+                <div class="card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl" onclick="window.location.href='product-listing.html?category=apple'">
+                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
+                        <img src="img/apple.png" alt="Apple iTunes" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-2">Apple iTunes</h3>
+                        <p class="text-slate-400 text-sm mb-4">Desde $5 hasta $100</p>
+                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
+                            Comprar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section bg-slate-800 bg-opacity-30">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">¿Por qué elegir INTERGIFT?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-cyan-500 bg-opacity-20 rounded-lg p-6 mb-4 h-20 flex items-center justify-center">
+                        <i class="fas fa-bolt text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Entrega Instantánea</h3>
+                    <p class="text-slate-400 text-sm">Recibe tu código al instante en tu email</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-cyan-500 bg-opacity-20 rounded-lg p-6 mb-4 h-20 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">100% Seguro</h3>
+                    <p class="text-slate-400 text-sm">Transacciones encriptadas y protegidas</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-cyan-500 bg-opacity-20 rounded-lg p-6 mb-4 h-20 flex items-center justify-center">
+                        <i class="fas fa-headset text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Soporte 24/7</h3>
+                    <p class="text-slate-400 text-sm">Equipo disponible para ayudarte siempre</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-cyan-500 bg-opacity-20 rounded-lg p-6 mb-4 h-20 flex items-center justify-center">
+                        <i class="fas fa-globe text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold mb-2">Múltiples Marcas</h3>
+                    <p class="text-slate-400 text-sm">Las mejores plataformas en un solo lugar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Preguntas Frecuentes</h2>
+            <div class="space-y-4">
+                <details class="group border border-cyan-500 border-opacity-20 rounded-lg p-6 cursor-pointer hover:border-cyan-500 hover:border-opacity-40 transition">
+                    <summary class="font-bold flex items-center gap-3 text-lg">
+                        <span class="text-cyan-400">+</span> ¿Cómo funciona INTERGIFT?
+                    </summary>
+                    <p class="text-slate-400 mt-4">Selecciona la tarjeta de regalo que deseas, elige la denominación, realiza el pago y recibe tu código instantáneamente en tu email.</p>
+                </details>
+                <details class="group border border-cyan-500 border-opacity-20 rounded-lg p-6 cursor-pointer hover:border-cyan-500 hover:border-opacity-40 transition">
+                    <summary class="font-bold flex items-center gap-3 text-lg">
+                        <span class="text-cyan-400">+</span> ¿Qué métodos de pago aceptan?
+                    </summary>
+                    <p class="text-slate-400 mt-4">Aceptamos MercadoPago, tarjetas de crédito y débito, y otras formas de pago seguro.</p>
+                </details>
+                <details class="group border border-cyan-500 border-opacity-20 rounded-lg p-6 cursor-pointer hover:border-cyan-500 hover:border-opacity-40 transition">
+                    <summary class="font-bold flex items-center gap-3 text-lg">
+                        <span class="text-cyan-400">+</span> ¿Puedo devolver mi compra?
+                    </summary>
+                    <p class="text-slate-400 mt-4">Consulta nuestra política de devoluciones. Los códigos digitales son finales, pero estamos aquí para ayudarte si hay problemas.</p>
+                </details>
+                <details class="group border border-cyan-500 border-opacity-20 rounded-lg p-6 cursor-pointer hover:border-cyan-500 hover:border-opacity-40 transition">
+                    <summary class="font-bold flex items-center gap-3 text-lg">
+                        <span class="text-cyan-400">+</span> ¿Es seguro comprar en INTERGIFT?
+                    </summary>
+                    <p class="text-slate-400 mt-4">Sí, utilizamos encriptación de nivel bancario para proteger tus datos y transacciones.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section bg-slate-800 bg-opacity-30" id="nosotros">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">Sobre INTERGIFT</h2>
+            <p class="text-slate-400 mb-6">Somos la plataforma de confianza para comprar y vender tarjetas de regalo digitales. Nuestro compromiso es proporcionar la mejor experiencia de compra con entrega instantánea, seguridad garantizada y soporte excepcional.</p>
+            <p class="text-slate-400">Desde 2025, INTERGIFT ha servido a miles de clientes satisfechos en toda la región, ofreciendo las mejores tarjetas de los juegos y plataformas más populares.</p>
+        </div>
+    </section>
+
+<!-- Footer -->
+<footer class="footer py-12 md:py-16 px-4">
+    <div class="footer-content max-w-7xl mx-auto">
+        <!-- Grid optimizado para tablets -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-10 xl:gap-12 mb-10 md:mb-12">
+            <!-- Sección Principal - Mejorada para tablets -->
+            <div class="text-center lg:text-left lg:col-span-1">
+                <div class="logo-futuristic mb-4 text-2xl sm:text-3xl lg:text-4xl leading-tight">INTERGIFT.com</div>
+                <p class="text-slate-400 text-sm lg:text-base mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0 lg:max-w-none">
+                    Tu tienda de Gift Cards digitales con entrega instantánea.
+                </p>
+                <div class="space-y-3 text-sm lg:text-base text-slate-400">
+                    <p class="flex items-center justify-center lg:justify-start gap-3">
+                        <i class="fas fa-whatsapp text-cyan-400 text-lg flex-shrink-0"></i>
+                        <a href="https://wa.me/598919870310" class="hover:text-cyan-400 transition hover:underline break-words">
+                            +598 91 987 0310
+                        </a>
+                    </p>
+                    <p class="flex items-center justify-center lg:justify-start gap-3">
+                        <i class="fas fa-envelope text-cyan-400 text-lg flex-shrink-0"></i>
+                        <a href="mailto:ventas@intergift.com" class="hover:text-cyan-400 transition hover:underline break-words">
+                            ventas@intergift.com
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Menú - Sección 2 - OCULTO EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+            <div class="hidden lg:block text-center lg:text-left">
+                <h4 class="font-bold mb-4 lg:mb-6 text-base lg:text-lg text-cyan-400">Menú</h4>
+                <ul class="space-y-2 lg:space-y-3 text-sm lg:text-base text-slate-400">
+                    <li>
+                        <a href="index.html" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#catalogo" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Comprar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#faq" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Preguntas Frecuentes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#nosotros" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Nosotros
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Contáctanos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Gift Cards - Sección 3 - OCULTO EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+            <div class="hidden lg:block text-center lg:text-left">
+                <h4 class="font-bold mb-4 lg:mb-6 text-base lg:text-lg text-cyan-400">Gift Cards</h4>
+                <ul class="space-y-2 lg:space-y-3 text-sm lg:text-base text-slate-400">
+                    <li>
+                        <a href="product-listing.html?category=playstation" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            PlayStation
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=playstation-plus" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            PlayStation Plus
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=steam" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Steam
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=apple" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            iTunes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Más Tarjetas - Sección 4 - OCULTO EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+            <div class="hidden lg:block text-center lg:text-left">
+                <h4 class="font-bold mb-4 lg:mb-6 text-base lg:text-lg text-cyan-400">Más Tarjetas</h4>
+                <ul class="space-y-2 lg:space-y-3 text-sm lg:text-base text-slate-400">
+                    <li>
+                        <a href="product-listing.html?category=nintendo" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Nintendo
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=xbox" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Xbox
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=razer" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Razer Gold
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=roblox" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Roblox
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Línea separadora - OCULTA EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+        <div class="border-t border-cyan-500 border-opacity-20 pt-6 lg:pt-8 hidden lg:block"></div>
+
+        <!-- Sección inferior con redes sociales -->
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6 pt-0 lg:pt-8">
+            <!-- Copyright -->
+            <p class="text-slate-400 text-sm lg:text-base text-center lg:text-left order-2 lg:order-1">
+                INTERGIFT © 2025 - Todos los derechos reservados.
+            </p>
+            
+            <!-- Redes Sociales -->
+            <div class="flex gap-4 lg:gap-6 order-1 lg:order-2 mb-4 lg:mb-0">
+                <a href="https://wa.me/+59898026884" class="text-slate-400 hover:text-cyan-400 transition transform hover:scale-110 duration-200" 
+                   aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp text-lg lg:text-xl"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Información adicional solo para móvil y tablet -->
+        <div class="mt-6 text-center lg:hidden">
+            <p class="text-slate-500 text-xs">
+                Entrega instantánea • Soporte 24/7 • Pagos seguros
+            </p>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // Mobile menu functionality
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Initialize mobile menu
+        document.getElementById('mobileMenuToggle')?.addEventListener('click', toggleMobileMenu);
+
+        // Close menu when clicking links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Close menu when pressing Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+
+        // Navbar scroll effect
+        document.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

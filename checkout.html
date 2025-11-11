@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="INTERGIFT - Checkout seguro para comprar tarjetas de regalo digitales">
+    <meta name="keywords" content="checkout, compra segura, tarjetas de regalo, gift cards">
+    <meta name="author" content="INTERGIFT">
+    <meta property="og:title" content="INTERGIFT - Checkout Seguro">
+    <meta property="og:description" content="Completa tu compra de tarjetas de regalo digitales de forma segura">
+    <title>Checkout - INTERGIFT.com | Compra Gift Cards Segura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #00d9ff;
+            --accent: #ff006e;
+            --dark-bg: #0a0e27;
+            --dark-card: #141829;
+            --text-light: #ffffff;
+            --text-muted: #b0b8c1;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        .navbar-blur {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .navbar-blur.scrolled {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+        
+        #mobileMenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+            background: rgba(20, 24, 41, 0.98);
+        }
+        
+        #mobileMenu.active {
+            max-height: 600px;
+        }
+        
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--dark-card);
+            border-radius: 12px;
+            margin-top: 12px;
+            z-index: 50;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            min-width: 200px;
+        }
+        
+        .dropdown-trigger:hover .dropdown-menu,
+        .dropdown-trigger:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .logo-futuristic {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d9ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            margin-bottom: 0;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #000;
+        }
+        
+        .btn-cta {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #000;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+        }
+        
+        .input-field {
+            background: rgba(20, 24, 41, 0.5);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+        }
+        
+        .input-field.error {
+            border-color: #ef4444;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        .payment-option {
+            border: 2px solid rgba(0, 217, 255, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.1);
+        }
+        
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.15);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(0, 217, 255, 0.03) 10px,
+                    rgba(0, 217, 255, 0.03) 20px
+                );
+            pointer-events: none;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sidebar {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: var(--dark-card);
+            transition: right 0.3s ease;
+            z-index: 90;
+            overflow-y: auto;
+            border-left: 1px solid rgba(0, 217, 255, 0.2);
+        }
+        
+        .sidebar.active {
+            right: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+            }
+            
+            .logo-futuristic {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Updated navbar with consistent header from index.html -->
+    <!-- Mobile menu overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar-blur py-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Mobile: left hamburger menu -->
+            <button id="mobileMenuToggle" class="md:hidden text-white text-xl hover:text-cyan-400 transition">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Logo - centered on mobile -->
+            <a href="index.html" class="logo-futuristic md:mr-auto">INTERGIFT.com</a>
+            
+            <!-- Navigation Desktop -->
+            <div class="hidden md:flex items-center gap-8 text-sm ml-8">
+                <a href="index.html" class="hover:text-cyan-400 transition">Inicio</a>
+                
+                <!-- Dropdown Comprar -->
+                <div class="dropdown-trigger relative">
+                    <button class="hover:text-cyan-400 transition flex items-center gap-2">
+                        Comprar
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </button>
+                    <div class="dropdown-menu p-4 space-y-3">
+                        <a href="product-listing.html?category=steam" class="block hover:text-cyan-400 transition text-sm">Steam Gift Cards</a>
+                        <a href="product-listing.html?category=playstation" class="block hover:text-cyan-400 transition text-sm">PlayStation Gift Cards</a>
+                        <a href="product-listing.html?category=xbox" class="block hover:text-cyan-400 transition text-sm">Xbox Gift Cards</a>
+                        <a href="product-listing.html?category=razer" class="block hover:text-cyan-400 transition text-sm">Razer Gold</a>
+                        <a href="product-listing.html?category=roblox" class="block hover:text-cyan-400 transition text-sm">Roblox Gift Cards</a>
+                        <a href="product-listing.html?category=nintendo" class="block hover:text-cyan-400 transition text-sm">Nintendo eShop</a>
+                        <a href="product-listing.html?category=apple" class="block hover:text-cyan-400 transition text-sm">Apple iTunes</a>
+                    </div>
+                </div>
+                
+                <a href="index.html#faq" class="hover:text-cyan-400 transition">Preguntas Frecuentes</a>
+                <a href="index.html#nosotros" class="hover:text-cyan-400 transition">Nosotros</a>
+                <a href="contact.html" class="hover:text-cyan-400 transition">Contáctanos</a>
+            </div>
+            
+            <!-- Cart button on right -->
+            <button id="cartButton" class="relative hover:text-cyan-400 transition p-2" aria-label="Carrito">
+                <i class="fas fa-shopping-cart text-xl"></i>
+                <span id="cartBadge" class="cart-badge">0</span>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu - slides from left with animation -->
+        <div id="mobileMenu" class="md:hidden border-t border-slate-700 px-4 pb-4 space-y-4">
+            <a href="index.html" class="block hover:text-cyan-400 transition py-2">Inicio</a>
+            <details class="cursor-pointer">
+                <summary class="hover:text-cyan-400 transition flex items-center gap-2 py-2">Comprar</summary>
+                <div class="ml-4 mt-2 space-y-2 text-sm pb-2">
+                    <a href="product-listing.html?category=steam" class="block hover:text-cyan-400">Steam Gift Cards</a>
+                    <a href="product-listing.html?category=playstation" class="block hover:text-cyan-400">PlayStation Gift Cards</a>
+                    <a href="product-listing.html?category=xbox" class="block hover:text-cyan-400">Xbox Gift Cards</a>
+                    <a href="product-listing.html?category=razer" class="block hover:text-cyan-400">Razer Gold</a>
+                    <a href="product-listing.html?category=roblox" class="block hover:text-cyan-400">Roblox Gift Cards</a>
+                    <a href="product-listing.html?category=nintendo" class="block hover:text-cyan-400">Nintendo eShop</a>
+                    <a href="product-listing.html?category=apple" class="block hover:text-cyan-400">Apple iTunes</a>
+                </div>
+            </details>
+            <a href="index.html#faq" class="block hover:text-cyan-400 transition py-2">Preguntas Frecuentes</a>
+            <a href="index.html#nosotros" class="block hover:text-cyan-400 transition py-2">Nosotros</a>
+            <a href="contact.html" class="block hover:text-cyan-400 transition py-2">Contáctanos</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Form Section -->
+        <div class="lg:col-span-2">
+            <form id="checkoutForm">
+                <!-- Billing Information -->
+                <div class="bg-slate-900 rounded-lg p-8 mb-8 border border-cyan-500 border-opacity-20">
+                    <h2 class="text-2xl font-bold mb-6">Información de Facturación</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Nombre *</label>
+                            <input type="text" id="firstName" class="input-field w-full" placeholder="Juan" required>
+                            <span class="error-message hidden"></span>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Apellido *</label>
+                            <input type="text" id="lastName" class="input-field w-full" placeholder="Pérez" required>
+                            <span class="error-message hidden"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Correo Electrónico *</label>
+                        <input type="email" id="email" class="input-field w-full" placeholder="juan@ejemplo.com" required>
+                        <span class="error-message hidden"></span>
+                        <p class="text-xs text-slate-400 mt-2">El código de la tarjeta de regalo será enviado a este correo</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Teléfono *</label>
+                        <input type="tel" id="phone" class="input-field w-full" placeholder="+598 91 987 0310" required>
+                        <span class="error-message hidden"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">País *</label>
+                        <select id="country" class="input-field w-full" required>
+                            <option value="">Selecciona un país</option>
+                            <option value="es">España</option>
+                            <option value="mx">México</option>
+                            <option value="ar">Argentina</option>
+                            <option value="co">Colombia</option>
+                            <option value="cl">Chile</option>
+                            <option value="pe">Perú</option>
+                            <option value="ve">Venezuela</option>
+                            <option value="bo">Bolivia</option>
+                            <option value="uy">Uruguay</option>
+                            <option value="py">Paraguay</option>
+                        </select>
+                        <span class="error-message hidden"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Dirección *</label>
+                        <input type="text" id="address" class="input-field w-full" placeholder="Calle Principal 123" required>
+                        <span class="error-message hidden"></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Ciudad *</label>
+                            <input type="text" id="city" class="input-field w-full" placeholder="Madrid" required>
+                            <span class="error-message hidden"></span>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Provincia/Estado *</label>
+                            <input type="text" id="state" class="input-field w-full" placeholder="Madrid" required>
+                            <span class="error-message hidden"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Código Postal *</label>
+                        <input type="text" id="zipCode" class="input-field w-full" placeholder="28001" required>
+                        <span class="error-message hidden"></span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="bg-slate-900 rounded-lg p-8 border border-cyan-500 border-opacity-20">
+                    <h2 class="text-2xl font-bold mb-6">Método de Pago</h2>
+                    <p class="text-slate-400 mb-6">Los pagos son procesados mediante MercadoPago de forma segura</p>
+                    
+                    <div class="space-y-4">
+                        <div class="payment-option selected" data-payment="credit-card">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <i class="fas fa-credit-card text-xl text-cyan-400 mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">Tarjeta de Crédito/Débito</p>
+                                        <p class="text-sm text-slate-400">Visa, Mastercard, American Express</p>
+                                    </div>
+                                </div>
+                                <i class="fas fa-check text-cyan-400"></i>
+                            </div>
+                        </div>
+                        <div class="payment-option" data-payment="bank-transfer">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <i class="fas fa-building text-xl text-cyan-400 mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">Transferencia Bancaria</p>
+                                        <p class="text-sm text-slate-400">Transferencia directa a tu banco</p>
+                                    </div>
+                                </div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <div class="payment-option" data-payment="digital-wallet">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <i class="fas fa-wallet text-xl text-cyan-400 mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">Billetera Digital</p>
+                                        <p class="text-sm text-slate-400">MercadoPago, PayPal, etc.</p>
+                                    </div>
+                                </div>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cyan-500 bg-opacity-10 rounded p-4 mt-6 border border-cyan-500 border-opacity-20">
+                        <p class="text-sm text-slate-200 mb-2">
+                            <i class="fas fa-shield-alt text-cyan-400 mr-2"></i>
+                            <strong>Nota importante:</strong> Esta sección está lista para integración con MercadoPago
+                        </p>
+                        <p class="text-xs text-slate-400">
+                            Para producción: Instala el SDK de MercadoPago, obtén tus credenciales desde tu cuenta y configura los métodos de pago integrados.
+                        </p>
+                    </div>
+
+                    <p class="text-xs text-slate-400 mt-6">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        Todos los pagos son encriptados y procesados de forma segura por MercadoPago
+                    </p>
+                </div>
+
+                <button type="submit" class="btn-cta text-white w-full py-4 rounded-lg font-semibold text-lg mt-8">
+                    Continuar al Pago
+                </button>
+            </form>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <div class="lg:col-span-1">
+            <div class="bg-slate-900 rounded-lg p-8 border border-cyan-500 border-opacity-20 sticky top-24">
+                <h3 class="text-xl font-bold mb-6">Tu Pedido</h3>
+                
+                <!-- Fixed cart display to avoid NaN/Undefined values -->
+                <div id="orderSummary" class="space-y-4 mb-6 max-h-96 overflow-y-auto">
+                    <!-- Items will be loaded here -->
+                </div>
+
+                <div class="border-t border-cyan-500 border-opacity-20 pt-4 space-y-3">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Subtotal:</span>
+                        <span id="summarySubtotal">$0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Impuestos:</span>
+                        <span id="summaryTax">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-bold border-t border-cyan-500 border-opacity-20 pt-4">
+                        <span>Total:</span>
+                        <span id="summaryTotal" class="text-cyan-400">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Updated footer with consistent design from index.html -->
+    <!-- Footer -->
+    <footer class="footer py-16 px-4 mt-16">
+        <div class="footer-content max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Left Section -->
+                <div>
+                    <div class="logo-futuristic mb-4">INTERGIFT.com</div>
+                    <p class="text-slate-400 text-sm mb-6">Tu tienda de Gift Cards digitales.</p>
+                    <div class="space-y-2 text-sm text-slate-400">
+                        <p class="flex items-center gap-2">
+                            <i class="fas fa-whatsapp text-cyan-400"></i>
+                            <a href="https://wa.me/598919870310" class="hover:text-cyan-400 transition">+598 91 987 0310</a>
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <i class="fas fa-envelope text-cyan-400"></i>
+                            <a href="mailto:ventas@intergift.com" class="hover:text-cyan-400 transition">ventas@intergift.com</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Center Section - Menu -->
+                <div>
+                    <h4 class="font-bold mb-6">Menú</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="index.html" class="hover:text-cyan-400 transition">Inicio</a></li>
+                        <li><a href="product-listing.html" class="hover:text-cyan-400 transition">Comprar</a></li>
+                        <li><a href="index.html#faq" class="hover:text-cyan-400 transition">Preguntas Frecuentes</a></li>
+                        <li><a href="index.html#nosotros" class="hover:text-cyan-400 transition">Nosotros</a></li>
+                        <li><a href="contact.html" class="hover:text-cyan-400 transition">Contáctanos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Right Section - Gift Cards -->
+                <div>
+                    <h4 class="font-bold mb-6">Gift Cards</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="product-listing.html?category=playstation" class="hover:text-cyan-400 transition">PlayStation Gift Cards</a></li>
+                        <li><a href="product-listing.html?category=playstation-plus" class="hover:text-cyan-400 transition">PlayStation Plus</a></li>
+                        <li><a href="product-listing.html?category=steam" class="hover:text-cyan-400 transition">Steam Gift Cards</a></li>
+                        <li><a href="product-listing.html?category=apple" class="hover:text-cyan-400 transition">iTunes Gift Cards</a></li>
+                    </ul>
+                </div>
+
+                <!-- More Gift Cards -->
+                <div>
+                    <h4 class="font-bold mb-6">Más Tarjetas</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="product-listing.html?category=nintendo" class="hover:text-cyan-400 transition">Nintendo Gift Cards</a></li>
+                        <li><a href="product-listing.html?category=xbox" class="hover:text-cyan-400 transition">Xbox Gift Cards</a></li>
+                        <li><a href="product-listing.html?category=razer" class="hover:text-cyan-400 transition">Razer Gold Gift Cards</a></li>
+                        <li><a href="product-listing.html?category=roblox" class="hover:text-cyan-400 transition">Roblox Gift Cards</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="border-t border-cyan-500 border-opacity-20 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <p class="text-slate-400 text-sm">INTERGIFT © 2025 - Todos los derechos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 transition" aria-label="Facebook">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 transition" aria-label="Twitter">
+                        <i class="fab fa-x-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 transition" aria-label="Pinterest">
+                        <i class="fab fa-pinterest text-xl"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 transition" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-cyan-400 transition" aria-label="Telegram">
+                        <i class="fab fa-telegram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="sidebar">
+        <div class="p-6 border-b border-slate-700 flex items-center justify-between sticky top-0 bg-slate-900">
+            <h2 class="text-xl font-bold">Tu Carrito</h2>
+            <button id="closeCart" class="text-slate-400 hover:text-white transition">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div id="cartItemsContainer" class="p-6">
+            <p class="text-slate-400 text-center py-8">Tu carrito está vacío</p>
+        </div>
+        <div class="border-t border-slate-700 p-6 sticky bottom-0 bg-slate-900">
+            <div class="flex justify-between mb-4">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <a href="cart.html" class="btn-cta text-white w-full py-3 rounded-lg font-semibold block text-center">
+                Ver Carrito
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function loadOrderSummary() {
+            const cart = getCart() || [];
+            const summary = document.getElementById('orderSummary');
+            summary.innerHTML = '';
+
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                summary.innerHTML = '<p class="text-slate-400 text-center py-4">Tu carrito está vacío</p>';
+                document.getElementById('summarySubtotal').textContent = '$0.00';
+                document.getElementById('summaryTax').textContent = '$0.00';
+                document.getElementById('summaryTotal').textContent = '$0.00';
+                return;
+            }
+
+            cart.forEach(item => {
+                // Ensure values are valid numbers
+                const price = parseFloat(item.price) || 0;
+                const quantity = parseInt(item.quantity) || 1;
+                const itemTotal = price * quantity;
+                
+                subtotal += itemTotal;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex justify-between text-sm pb-3 border-b border-slate-700 last:border-b-0';
+                itemEl.innerHTML = `
+                    <div>
+                        <span class="text-slate-300">${item.title || 'Producto sin nombre'}</span>
+                        <span class="text-slate-500 ml-2">x${quantity}</span>
+                    </div>
+                    <span class="font-semibold">$${itemTotal.toFixed(2)}</span>
+                `;
+                summary.appendChild(itemEl);
+            });
+
+            const tax = subtotal * 0.1;
+            const total = subtotal + tax;
+
+            document.getElementById('summarySubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summaryTax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function setupPaymentMethods() {
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhone(phone) {
+            const phoneRegex = /^[+]?[\d\s\-()]{7,}$/;
+            return phoneRegex.test(phone);
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const validations = {
+                firstName: { input: document.getElementById('firstName'), message: 'Por favor ingresa tu nombre' },
+                lastName: { input: document.getElementById('lastName'), message: 'Por favor ingresa tu apellido' },
+                email: { input: document.getElementById('email'), message: 'Por favor ingresa un email válido', validator: validateEmail },
+                phone: { input: document.getElementById('phone'), message: 'Por favor ingresa un teléfono válido', validator: validatePhone },
+                country: { input: document.getElementById('country'), message: 'Por favor selecciona un país' },
+                address: { input: document.getElementById('address'), message: 'Por favor ingresa tu dirección' },
+                city: { input: document.getElementById('city'), message: 'Por favor ingresa tu ciudad' },
+                state: { input: document.getElementById('state'), message: 'Por favor ingresa tu provincia/estado' },
+                zipCode: { input: document.getElementById('zipCode'), message: 'Por favor ingresa tu código postal' }
+            };
+
+            let isValid = true;
+
+            Object.values(validations).forEach(({ input, message, validator }) => {
+                const errorSpan = input.nextElementSibling;
+                const value = input.value.trim();
+                
+                let fieldValid = !!value;
+                if (fieldValid && validator) {
+                    fieldValid = validator(value);
+                }
+
+                if (!fieldValid) {
+                    input.classList.add('error');
+                    errorSpan.textContent = message;
+                    errorSpan.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    input.classList.remove('error');
+                    errorSpan.classList.add('hidden');
+                }
+            });
+
+            if (isValid) {
+                const cart = getCart() || [];
+                if (cart.length === 0) {
+                    alert('Tu carrito está vacío. Por favor agrega productos.');
+                    return;
+                }
+
+                const orderData = {
+                    user: {
+                        firstName: document.getElementById('firstName').value,
+                        lastName: document.getElementById('lastName').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        country: document.getElementById('country').value,
+                        address: document.getElementById('address').value,
+                        city: document.getElementById('city').value,
+                        state: document.getElementById('state').value,
+                        zipCode: document.getElementById('zipCode').value
+                    },
+                    items: cart,
+                    paymentMethod: document.querySelector('.payment-option.selected').dataset.payment,
+                    total: parseFloat(document.getElementById('summaryTotal').textContent.replace('$', '')),
+                    timestamp: new Date().toISOString()
+                };
+
+                localStorage.setItem('lastOrder', JSON.stringify(orderData));
+                
+                alert('Pedido procesado exitosamente. Los códigos serán enviados a tu email.\n\nNota: En producción, aquí se integraría MercadoPago para procesar el pago real.');
+                
+                localStorage.removeItem('cart');
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Cart Sidebar Logic
+        const cartButton = document.getElementById('cartButton');
+        const closeCartButton = document.getElementById('closeCart');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartSubtotalSpan = document.getElementById('cartSubtotal');
+
+        function updateCartUI() {
+            const cart = getCart() || [];
+            cartItemsContainer.innerHTML = '';
+            let currentSubtotal = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-slate-400 text-center py-8">Tu carrito está vacío</p>';
+            } else {
+                cart.forEach(item => {
+                    const price = parseFloat(item.price) || 0;
+                    const quantity = parseInt(item.quantity) || 1;
+                    currentSubtotal += price * quantity;
+                    
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex items-center justify-between mb-4 text-sm';
+                    itemEl.innerHTML = `
+                        <div class="flex-1">
+                            <p class="font-semibold">${item.title || 'Producto'}</p>
+                            <p class="text-slate-400">x${quantity} @ $${price.toFixed(2)}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold">$${(price * quantity).toFixed(2)}</p>
+                            <button class="text-red-500 hover:text-red-400 transition text-xs mt-1 remove-from-cart" data-id="${item.id}">Eliminar</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemEl);
+                });
+            }
+            
+            cartSubtotalSpan.textContent = `$${currentSubtotal.toFixed(2)}`;
+            cartBadge.textContent = cart.length;
+
+            // Add event listeners to remove buttons
+            document.querySelectorAll('.remove-from-cart').forEach(button => {
+                button.addEventListener('click', handleRemoveFromCart);
+            });
+        }
+
+        function handleRemoveFromCart(e) {
+            const itemId = e.target.dataset.id;
+            let cart = getCart() || [];
+            cart = cart.filter(item => item.id != itemId);
+            saveCart(cart);
+            updateCartUI();
+        }
+
+        cartButton.addEventListener('click', () => {
+            cartSidebar.classList.add('active');
+        });
+
+        closeCartButton.addEventListener('click', () => {
+            cartSidebar.classList.remove('active');
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!cartSidebar.contains(e.target) && !cartButton.contains(e.target) && cartSidebar.classList.contains('active')) {
+                cartSidebar.classList.remove('active');
+            }
+        });
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileMenuOverlay');
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        document.getElementById('mobileMenuToggle')?.addEventListener('click', toggleMobileMenu);
+
+        // Close menu when clicking links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Close menu when pressing Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+
+        // Navbar scroll behavior
+        document.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrderSummary();
+            setupPaymentMethods();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
