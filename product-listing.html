@@ -419,12 +419,12 @@
             <p class="text-slate-400 mb-12">Selecciona tu tarjeta de regalo y elige la denominación que deseas</p>
             
             <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Products will be loaded here by JavaScript -->
+                <!-- Products will be loaded by JavaScript showing all denominations -->
             </div>
         </div>
     </section>
 
-    <!-- Updated Footer (same as index.html) -->
+    <!-- Updated Footer -->
     <footer class="footer py-12 md:py-16 px-4">
         <div class="footer-content max-w-7xl mx-auto">
             <!-- Grid optimizado para tablets -->
@@ -435,6 +435,9 @@
                     <p class="text-slate-400 text-sm lg:text-base mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0 lg:max-w-none">
                         Tu tienda de Gift Cards digitales con entrega instantánea.
                     </p>
+                    <!-- Added legal statement and Mercado Libre reputation image -->
+                    <p class="text-slate-400 text-sm mb-4">Somos una empresa establecida legalmente en el país, ofreciendo tarjetas digitales seguras y garantizadas.</p>
+                    <img src="img/reputacion.png" alt="Reputación Mercado Libre" class="h-8 mx-auto lg:mx-0 mb-6">
                     <div class="space-y-3 text-sm lg:text-base text-slate-400">
                         <p class="flex items-center justify-center lg:justify-start gap-3">
                             <i class="fas fa-whatsapp text-cyan-400 text-lg flex-shrink-0"></i>
@@ -588,6 +591,8 @@
         </div>
     </div>
 
+    <script src="script.js"></script>
+    
     <script>
         // Mobile menu functionality - FIXED VERSION
         function toggleMobileMenu() {
@@ -646,239 +651,44 @@
                     e.stopPropagation();
                 });
             }
-        });
 
-        // Navbar scroll effect
-        document.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
+            loadProductListing()
+            updateCartUI()
+            updateFavoritesUI()
+            
+            // Cart sidebar toggle
+            const cartButton = document.getElementById("cartButton")
+            const closeCartBtn = document.getElementById("closeCart")
+
+            if (cartButton) {
+                cartButton.addEventListener("click", (e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    const sidebar = document.getElementById("cartSidebar")
+                    if (sidebar) {
+                        sidebar.classList.toggle("active")
+                        updateCartSidebar()
+                    }
+                })
             }
-        });
 
-        // script.js - Código actualizado para mostrar imágenes de tarjetas
-
-        // Función para obtener el parámetro de categoría de la URL
-        function getCategoryFromURL() {
-            const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.get('category');
-        }
-
-        // Mapeo de categorías a nombres de imagen
-        const categoryImageMap = {
-            'steam': 'img/steam.png',
-            'playstation': 'img/playstation.png',
-            'xbox': 'img/xbox.png',
-            'razer': 'img/razer.png',
-            'roblox': 'img/roblox.png',
-            'nintendo': 'img/nintendo.png',
-            'apple': 'img/apple.png',
-        };
-
-        // Mapeo de categorías a nombres de productos
-        const categoryNameMap = {
-            'steam': 'Steam',
-            'playstation': 'PlayStation',
-            'xbox': 'Xbox',
-            'razer': 'Razer Gold',
-            'roblox': 'Roblox',
-            'nintendo': 'Nintendo eShop',
-            'apple': 'Apple iTunes',
-        };
-
-        // Datos de productos por categoría
-        const productsData = {
-            'steam': [10, 20, 50, 100],
-            'playstation': [10, 20, 50, 100],
-            'xbox': [10, 25, 50, 100],
-            'razer': [10, 25, 50, 100],
-            'roblox': [10, 25, 50, 100],
-            'nintendo': [10, 20, 35, 50],
-            'apple': [15, 25, 50, 100],
-            'playstation-plus': [25, 60, 80, 120]
-        };
-
-        // Función para cargar productos según la categoría
-        function loadProducts() {
-            const category = getCategoryFromURL();
-            const productsGrid = document.getElementById('productsGrid');
-            const categoryTitle = document.getElementById('categoryTitle');
-            
-            if (!category || !productsData[category]) {
-                categoryTitle.textContent = 'Categoría no encontrada';
-                productsGrid.innerHTML = '<p class="text-slate-400">No se encontraron productos para esta categoría.</p>';
-                return;
+            if (closeCartBtn) {
+                closeCartBtn.addEventListener("click", (e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    const sidebar = document.getElementById("cartSidebar")
+                    if (sidebar) sidebar.classList.remove("active")
+                })
             }
-            
-            // Actualizar título de la categoría
-            categoryTitle.textContent = categoryNameMap[category] || 'Productos';
-            
-            // Limpiar grid de productos
-            productsGrid.innerHTML = '';
-            
-            // Obtener imagen de la categoría
-            const categoryImage = categoryImageMap[category] || 'default.png';
-            
-            // Generar productos
-            productsData[category].forEach(price => {
-                const productCard = document.createElement('div');
-                productCard.className = 'card-hover rounded-lg overflow-hidden group cursor-pointer bg-slate-800 border border-slate-700 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl';
-                productCard.onclick = () => addToCart(category, price);
-                
-                productCard.innerHTML = `
-                    <div class="card-image h-48 overflow-hidden bg-slate-900 flex items-center justify-center">
-                        <img src="${categoryImage}" alt="${categoryNameMap[category]}" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-lg font-bold mb-2">${categoryNameMap[category]} - $${price}</h3>
-                        <p class="text-slate-400 text-sm mb-4">Entrega instantánea por email</p>
-                        <button class="text-cyan-400 hover:text-cyan-300 transition text-sm font-semibold flex items-center gap-2">
-                            Agregar al carrito <i class="fas fa-shopping-cart"></i>
-                        </button>
-                    </div>
-                `;
-                
-                productsGrid.appendChild(productCard);
-            });
-        }
 
-        // Función para agregar productos al carrito
-        function addToCart(category, price) {
-            // Obtener carrito actual del localStorage
-            let cart = JSON.parse(localStorage.getItem('cart')) || [];
-            
-            // Agregar nuevo producto
-            cart.push({
-                id: Date.now(), // ID único basado en timestamp
-                category: category,
-                name: `${categoryNameMap[category]} - $${price}`,
-                price: price,
-                image: categoryImageMap[category]
-            });
-            
-            // Guardar en localStorage
-            localStorage.setItem('cart', JSON.stringify(cart));
-            
-            // Actualizar badge del carrito
-            updateCartBadge();
-            
-            // Mostrar notificación
-            showNotification(`${categoryNameMap[category]} - $${price} agregado al carrito`);
-            
-            // Abrir carrito (opcional)
-            // openCart();
-        }
-
-        // Función para actualizar el badge del carrito
-        function updateCartBadge() {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            const cartBadge = document.getElementById('cartBadge');
-            
-            if (cartBadge) {
-                cartBadge.textContent = cart.length;
-                cartBadge.style.display = cart.length > 0 ? 'flex' : 'none';
-            }
-        }
-
-        // Función para mostrar notificación
-        function showNotification(message) {
-            // Crear elemento de notificación
-            const notification = document.createElement('div');
-            notification.className = 'fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform transition-transform duration-300 translate-x-0';
-            notification.textContent = message;
-            
-            // Agregar al DOM
-            document.body.appendChild(notification);
-            
-            // Remover después de 3 segundos
-            setTimeout(() => {
-                notification.style.transform = 'translateX(100%)';
-                setTimeout(() => {
-                    document.body.removeChild(notification);
-                }, 300);
-            }, 3000);
-        }
-
-        // Funciones para el carrito
-        function openCart() {
-            document.getElementById('cartSidebar').classList.add('active');
-            loadCartItems();
-        }
-
-        function closeCart() {
-            document.getElementById('cartSidebar').classList.remove('active');
-        }
-
-        function loadCartItems() {
-            const cartItemsContainer = document.getElementById('cartItemsContainer');
-            const cartSubtotal = document.getElementById('cartSubtotal');
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            
-            if (cart.length === 0) {
-                cartItemsContainer.innerHTML = '<p class="text-slate-400 text-center py-8">Tu carrito está vacío</p>';
-                cartSubtotal.textContent = '$0.00';
-                return;
-            }
-            
-            // Calcular subtotal
-            const subtotal = cart.reduce((total, item) => total + item.price, 0);
-            cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
-            
-            // Generar items del carrito
-            cartItemsContainer.innerHTML = '';
-            cart.forEach(item => {
-                const cartItem = document.createElement('div');
-                cartItem.className = 'flex items-center gap-4 py-4 border-b border-slate-700';
-                cartItem.innerHTML = `
-                    <div class="w-16 h-16 bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center">
-                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex-1">
-                        <h4 class="font-semibold">${item.name}</h4>
-                        <p class="text-cyan-400 font-bold">$${item.price}</p>
-                    </div>
-                    <button class="text-red-500 hover:text-red-400 transition" onclick="removeFromCart(${item.id})">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                `;
-                cartItemsContainer.appendChild(cartItem);
-            });
-        }
-
-        function removeFromCart(itemId) {
-            let cart = JSON.parse(localStorage.getItem('cart')) || [];
-            cart = cart.filter(item => item.id !== itemId);
-            localStorage.setItem('cart', JSON.stringify(cart));
-            loadCartItems();
-            updateCartBadge();
-        }
-
-        // Inicializar cuando el DOM esté listo
-        document.addEventListener('DOMContentLoaded', function() {
-            // Cargar productos
-            loadProducts();
-            
-            // Actualizar badge del carrito
-            updateCartBadge();
-            
-            // Configurar eventos del carrito
-            document.getElementById('cartButton')?.addEventListener('click', openCart);
-            document.getElementById('closeCart')?.addEventListener('click', closeCart);
-            
-            // Cerrar carrito al hacer clic fuera de él
-            document.addEventListener('click', function(e) {
-                const cartSidebar = document.getElementById('cartSidebar');
-                const cartButton = document.getElementById('cartButton');
-                
-                if (cartSidebar.classList.contains('active') && 
-                    !cartSidebar.contains(e.target) && 
-                    e.target !== cartButton && 
-                    !cartButton.contains(e.target)) {
-                    closeCart();
+            // Close cart when clicking outside
+            document.addEventListener("click", (e) => {
+                const sidebar = document.getElementById("cartSidebar")
+                const cartBtn = document.getElementById("cartButton")
+                if (sidebar && cartBtn && !sidebar.contains(e.target) && !cartBtn.contains(e.target)) {
+                    sidebar.classList.remove("active")
                 }
-            });
+            })
         });
     </script>
 </body>
