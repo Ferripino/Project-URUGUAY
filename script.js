@@ -77,7 +77,7 @@ const PRODUCTS = {
 }
 
 // ============================================================================
-// GESTIÓN DE CARRITO (localStorage)
+// GESTIÓN DE CARRITO (localStorage) - ACTUALIZADO PARA UYU
 // ============================================================================
 
 function getCart() {
@@ -89,28 +89,71 @@ function saveCart(cart) {
   updateCartUI()
 }
 
-function addToCart(product, quantity = 1) {
+async function addToCart(product, quantity = 1) {
   const cart = getCart()
   
-  // Handle both formats: object {id, title, price, category} and dynamic parameters
   let cartItem
   
   if (typeof product === 'object' && product !== null) {
-    // From script.js PRODUCTS array or product-details.html
+    // Obtener precio en UYU desde precios.json
+    let priceUYU = product.price;
+    let denomination = product.denomination || product.price;
+    
+    try {
+      // Si el producto tiene denominación en USD, buscar el precio en UYU
+      if (denomination && product.category) {
+        const response = await fetch('precios.json');
+        const precios = await response.json();
+        
+        const categoryMap = {
+          'steam': 'steam',
+          'playstation': 'playstation',
+          'xbox': 'xbox',
+          'razer': 'razer_gold',
+          'roblox': 'roblox',
+          'nintendo': 'nintendo',
+          'apple': 'itunes'
+        };
+        
+        const categoryKey = categoryMap[product.category];
+        if (categoryKey && precios[categoryKey]) {
+          const precioData = precios[categoryKey].find(item => 
+            item.denominacion === parseInt(denomination)
+          );
+          if (precioData) {
+            priceUYU = precioData.precio_uyu;
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error cargando precio UYU:', error);
+    }
+    
     cartItem = {
-      id: product.id || `${product.category}-${product.price}`,
-      title: product.title || product.name || `${product.category} - $${product.price}`,
-      price: parseFloat(product.price) || 0,
+      id: product.id || `${product.category}-${denomination}`,
+      title: product.title || product.name || `${product.category} - $${denomination} USD`,
+      price: priceUYU,
+      platform: product.category || product.platform || 'generic',
+      denomination: parseInt(denomination) || 0,
       category: product.category || '',
       image: product.image || getImageForCategory(product.category || ''),
-      quantity: quantity || 1
+      quantity: quantity || 1,
+      unit_price: priceUYU,
+      description: product.description || `Gift Card ${product.category} - Valor USD ${denomination}`
     }
   } else {
-    // Fallback for string ID (shouldn't normally happen)
-    cartItem = { id: product, quantity: quantity || 1 }
+    cartItem = { 
+      id: product, 
+      quantity: quantity || 1,
+      platform: 'generic',
+      denomination: 0,
+      unit_price: 0,
+      price: 0,
+      title: 'Producto',
+      category: 'generic'
+    }
   }
   
-  // Check if item already exists
   const existingItem = cart.find((item) => item.id === cartItem.id)
   
   if (existingItem) {
@@ -121,12 +164,22 @@ function addToCart(product, quantity = 1) {
 
   saveCart(cart)
   showNotification("Producto agregado al carrito", "success")
+  
+  // 🔥 MANTENER EL CARRITO ABIERTO DESPUÉS DE AGREGAR
+  keepCartOpen()
+  
+  console.log("🛒 Producto agregado al carrito:", cartItem);
 }
 
 function removeFromCart(productId) {
   let cart = getCart()
   cart = cart.filter((item) => item.id !== productId)
   saveCart(cart)
+  
+  // 🔥 MANTENER EL CARRITO ABIERTO DESPUÉS DE ELIMINAR
+  keepCartOpen()
+  
+  showNotification("Producto eliminado del carrito", "info")
 }
 
 function updateCartItem(productId, quantity) {
@@ -136,6 +189,9 @@ function updateCartItem(productId, quantity) {
     item.quantity = Math.max(1, parseInt(quantity) || 1)
   }
   saveCart(cart)
+  
+  // 🔥 MANTENER EL CARRITO ABIERTO DESPUÉS DE ACTUALIZAR
+  keepCartOpen()
 }
 
 function updateCartUI() {
@@ -167,7 +223,7 @@ function updateCartSidebar() {
 
   if (cart.length === 0) {
     container.innerHTML = '<p class="text-slate-400 text-center py-8">Tu carrito está vacío</p>'
-    if (subtotalEl) subtotalEl.textContent = "$0.00"
+    if (subtotalEl) subtotalEl.textContent = "$0.00 UYU"
     return
   }
 
@@ -190,17 +246,18 @@ function updateCartSidebar() {
       </div>
       <div class="flex-1 min-w-0">
         <h4 class="font-semibold text-sm break-words">${title}</h4>
-        <p class="text-sm text-slate-400">$${price.toFixed(2)}</p>
+        <p class="text-sm text-slate-400">$${price} UYU</p>
+        <p class="text-xs text-cyan-400">USD ${item.denomination || 'N/A'}</p>
       </div>
       <div class="flex items-center gap-2 flex-shrink-0">
-        <button class="text-slate-400 hover:text-white text-sm" onclick="updateCartItem('${item.id}', ${qty - 1})">
+        <button class="text-slate-400 hover:text-white text-sm quantity-btn" onclick="updateCartItem('${item.id}', ${qty - 1})">
           <i class="fas fa-minus"></i>
         </button>
         <span class="w-6 text-center text-sm">${qty}</span>
-        <button class="text-slate-400 hover:text-white text-sm" onclick="updateCartItem('${item.id}', ${qty + 1})">
+        <button class="text-slate-400 hover:text-white text-sm quantity-btn" onclick="updateCartItem('${item.id}', ${qty + 1})">
           <i class="fas fa-plus"></i>
         </button>
-        <button class="text-red-400 hover:text-red-300 ml-2" onclick="removeFromCart('${item.id}')">
+        <button class="text-red-400 hover:text-red-300 ml-2 remove-from-cart" onclick="removeFromCart('${item.id}')">
           <i class="fas fa-trash text-sm"></i>
         </button>
       </div>
@@ -209,7 +266,15 @@ function updateCartSidebar() {
   })
 
   if (subtotalEl) {
-    subtotalEl.textContent = `$${subtotal.toFixed(2)}`
+    subtotalEl.textContent = `$${subtotal} UYU`
+  }
+}
+
+// 🔥 NUEVA FUNCIÓN: Mantener el carrito abierto
+function keepCartOpen() {
+  const sidebar = document.getElementById("cartSidebar")
+  if (sidebar) {
+    sidebar.classList.add("active")
   }
 }
 
@@ -299,7 +364,7 @@ function openProductModal(product) {
   const addBtn = document.getElementById("addToCartBtn")
 
   titleEl.textContent = product.title
-  priceEl.textContent = `$${product.price.toFixed(2)}`
+  priceEl.textContent = `$${product.price} UYU`
   descEl.textContent = product.description
   quantityEl.value = 1
 
@@ -321,23 +386,47 @@ function closeProductModal() {
 // PÁGINA DE PRODUCTOS
 // ============================================================================
 
-function loadProductListing() {
+async function loadProductListing() {
   const params = new URLSearchParams(window.location.search)
   const category = params.get("category") || "steam"
-  const products = PRODUCTS[category] || []
+  
+  let products = [];
+  
+  try {
+    const response = await fetch('precios.json');
+    const precios = await response.json();
+    
+    const categoryMap = {
+      'steam': 'steam',
+      'playstation': 'playstation',
+      'xbox': 'xbox',
+      'razer': 'razer_gold',
+      'roblox': 'roblox',
+      'nintendo': 'nintendo',
+      'apple': 'itunes'
+    };
+    
+    const categoryKey = categoryMap[category];
+    if (categoryKey && precios[categoryKey]) {
+      products = precios[categoryKey].map(item => ({
+        id: `${category}-${item.denominacion}`,
+        title: `${getCategoryName(category)} - $${item.denominacion} USD`,
+        price: item.precio_uyu,
+        denomination: item.denominacion,
+        category: category,
+        platform: category,
+        description: `Tarjeta de regalo digital para ${getCategoryName(category)}`,
+        image: getImageForCategory(category)
+      }));
+    }
+  } catch (error) {
+    console.error('Error cargando productos:', error);
+    products = PRODUCTS[category] || [];
+  }
 
   const titleEl = document.getElementById("categoryTitle")
   if (titleEl) {
-    const categoryNames = {
-      steam: "Steam Gift Cards",
-      playstation: "PlayStation Gift Cards",
-      xbox: "Xbox Gift Cards",
-      razer: "Razer Gold",
-      roblox: "Roblox Gift Cards",
-      nintendo: "Nintendo eShop",
-      apple: "Apple iTunes"
-    }
-    titleEl.textContent = categoryNames[category] || category
+    titleEl.textContent = getCategoryName(category)
   }
 
   const grid = document.getElementById("productsGrid")
@@ -346,25 +435,41 @@ function loadProductListing() {
   grid.innerHTML = ""
 
   products.forEach((product) => {
-    const card = document.createElement("div")
-    card.className = "bg-slate-800 rounded-lg border border-slate-700 overflow-hidden card-hover cursor-pointer"
+    const cardLink = document.createElement("a")
+    const productUrl = `product-details.html?product=${category}-${product.denomination || product.price}`
+    cardLink.href = productUrl
+    cardLink.className = "block bg-slate-800 rounded-lg border border-slate-700 overflow-hidden card-hover cursor-pointer no-underline"
     
     const imageUrl = product.image || getImageForCategory(category) || 'img/default.png'
     
-    card.innerHTML = `
-            <div class="card-image h-48 bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center overflow-hidden">
-                <img src="${imageUrl}" alt="${product.title}" class="w-full h-full object-cover">
+    cardLink.innerHTML = `
+        <div class="card-image h-48 bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center overflow-hidden">
+            <img src="${imageUrl}" alt="${product.title}" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6">
+            <h3 class="text-lg font-bold mb-2 text-white">${product.title}</h3>
+            <p class="text-slate-400 text-sm mb-2">${product.description}</p>
+            <p class="text-cyan-400 font-bold text-lg mb-4">$${product.price} UYU</p>
+            <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-2 px-4 rounded-lg text-sm font-semibold inline-block hover:opacity-90 transition w-full text-center">
+                Ver Detalles
             </div>
-            <div class="p-6">
-                <h3 class="text-lg font-bold mb-2">${product.title}</h3>
-                <p class="text-slate-400 text-sm mb-4">${product.description}</p>
-                <a href="product-details.html?product=${category}-${product.price}" class="btn-primary text-white py-2 px-4 rounded-lg text-sm font-semibold inline-block hover:opacity-90 transition">
-                    Ver Detalles
-                </a>
-            </div>
-        `
-    grid.appendChild(card)
-  })
+        </div>
+    `
+    grid.appendChild(cardLink)
+})
+}
+
+function getCategoryName(category) {
+  const categoryNames = {
+    steam: "Steam Gift Cards",
+    playstation: "PlayStation Gift Cards",
+    xbox: "Xbox Gift Cards",
+    razer: "Razer Gold",
+    roblox: "Roblox Gift Cards",
+    nintendo: "Nintendo eShop",
+    apple: "Apple iTunes"
+  }
+  return categoryNames[category] || category
 }
 
 // ============================================================================
@@ -376,7 +481,6 @@ function toggleCartSidebar() {
   if (sidebar) {
     sidebar.classList.toggle("active")
     
-    // Si se abre el carrito, actualizar el contenido
     if (sidebar.classList.contains("active")) {
       updateCartSidebar()
     }
@@ -397,9 +501,7 @@ function closeCartSidebar() {
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Inicializando carrito...")
   
-  // Carrito - Usar delegación de eventos para mejor compatibilidad
   document.addEventListener('click', function(e) {
-    // Manejar clic en el botón del carrito
     if (e.target.closest('#cartButton')) {
       e.preventDefault()
       e.stopPropagation()
@@ -407,7 +509,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return
     }
     
-    // Manejar clic en el botón de cerrar carrito
     if (e.target.closest('#closeCart')) {
       e.preventDefault()
       e.stopPropagation()
@@ -416,7 +517,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   })
 
-  // Modal
   const closeModalBtn = document.getElementById("closeModal")
   if (closeModalBtn) {
     closeModalBtn.addEventListener("click", closeProductModal)
@@ -431,7 +531,6 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   }
 
-  // Mobile menu
   const mobileMenuToggle = document.getElementById("mobileMenuToggle")
   const mobileMenu = document.getElementById("mobileMenu")
 
@@ -442,19 +541,17 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   }
 
-  // Cargar productos si estamos en la página de listado
   if (document.getElementById("productsGrid")) {
     loadProductListing()
   }
 
-  // Actualizar UI
   updateCartUI()
   updateFavoritesUI()
   
   console.log("Carrito inicializado correctamente")
 })
 
-// Cerrar sidebar al hacer clic fuera - MEJORADO
+// 🔥 MODIFICADO: Event listener para cerrar carrito al hacer clic fuera - CON EXCEPCIONES
 document.addEventListener("click", (e) => {
   const sidebar = document.getElementById("cartSidebar")
   const cartBtn = document.getElementById("cartButton")
@@ -463,13 +560,29 @@ document.addEventListener("click", (e) => {
   
   const isClickInsideSidebar = sidebar.contains(e.target)
   const isClickOnCartButton = cartBtn.contains(e.target)
+  const isClickOnRemoveButton = e.target.closest('.remove-from-cart')
+  const isClickOnQuantityButton = e.target.closest('.quantity-btn')
   
-  if (sidebar.classList.contains("active") && !isClickInsideSidebar && !isClickOnCartButton) {
+  // 🔥 DETECTAR CLIC EN BOTONES RELACIONADOS CON PRODUCTOS
+  const isClickOnProductAction = 
+    e.target.closest('.btn-add-to-cart') ||
+    e.target.closest('.add-to-cart') ||
+    e.target.closest('.btn-primary') ||
+    e.target.closest('a[href*="product-details"]') ||
+    e.target.closest('button[onclick*="addToCart"]') ||
+    e.target.closest('button[onclick*="openProductModal"]')
+  
+  // 🔥 SOLO CERRAR SI NO ES CLIC EN NINGÚN BOTÓN RELACIONADO CON EL CARRITO
+  if (sidebar.classList.contains("active") && 
+      !isClickInsideSidebar && 
+      !isClickOnCartButton &&
+      !isClickOnRemoveButton &&
+      !isClickOnQuantityButton &&
+      !isClickOnProductAction) {
     sidebar.classList.remove("active")
   }
 })
 
-// Cerrar sidebar con tecla ESC
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeCartSidebar()
@@ -477,7 +590,6 @@ document.addEventListener("keydown", (e) => {
   }
 })
 
-// Navbar scroll behavior
 document.addEventListener("scroll", () => {
   const navbar = document.getElementById("navbar")
   if (window.scrollY > 50) {
@@ -500,14 +612,12 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         block: "start",
       })
 
-      // Close mobile menu if open
       document.getElementById("mobileMenu")?.classList.remove("active")
       document.getElementById("mobileMenuOverlay")?.classList.remove("active")
     }
   })
 })
 
-// Close menu when clicking a link
 document.querySelectorAll("#mobileMenu a").forEach((link) => {
   link.addEventListener("click", () => {
     document.getElementById("mobileMenu").classList.remove("active")

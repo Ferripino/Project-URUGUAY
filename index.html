@@ -14,6 +14,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
     <style>
         * {
             font-family: 'Inter', sans-serif;
@@ -382,83 +383,216 @@
                 display: flex !important;
             }
         }
+
+        
     </style>
 </head>
 <body>
-    <!-- Mobile menu overlay -->
-    <div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+<!-- Mobile menu overlay -->
+<div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
 
-    <!-- Updated Navbar (same as contact.html) -->
-    <nav id="navbar" class="navbar-blur sticky top-0 z-50 py-4 transition-all duration-300">
-        <div class="navbar-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-            <!-- Mobile: left hamburger menu -->
-            <button id="mobileMenuToggle" class="mobile-nav-toggle text-white text-xl hover:text-cyan-400 transition z-60">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <!-- Logo - centrado hasta 1010px, luego a la izquierda -->
-            <a href="index.html" class="logo-futuristic">INTERGIFT.com</a>
-            
-            <!-- Navigation Desktop -->
-            <div class="desktop-nav items-center gap-8 text-sm ml-8">
-                <a href="index.html" class="hover:text-cyan-400 transition">Inicio</a>
-                
-                <!-- Dropdown Comprar -->
-                <div class="dropdown-trigger relative">
-                    <button class="hover:text-cyan-400 transition flex items-center gap-2">
-                        Comprar
-                        <i class="fas fa-chevron-down text-xs"></i>
-                    </button>
-                    <div class="dropdown-menu p-4 space-y-3">
-                        <a href="product-listing.html?category=steam" class="block hover:text-cyan-400 transition text-sm">Steam Gift Cards</a>
-                        <a href="product-listing.html?category=playstation" class="block hover:text-cyan-400 transition text-sm">PlayStation Gift Cards</a>
-                        <a href="product-listing.html?category=xbox" class="block hover:text-cyan-400 transition text-sm">Xbox Gift Cards</a>
-                        <a href="product-listing.html?category=razer" class="block hover:text-cyan-400 transition text-sm">Razer Gold</a>
-                        <a href="product-listing.html?category=roblox" class="block hover:text-cyan-400 transition text-sm">Roblox Gift Cards</a>
-                        <a href="product-listing.html?category=nintendo" class="block hover:text-cyan-400 transition text-sm">Nintendo eShop</a>
-                        <a href="product-listing.html?category=apple" class="block hover:text-cyan-400 transition text-sm">Apple iTunes</a>
-                    </div>
-                </div>
-                
-                <a href="#faq" class="hover:text-cyan-400 transition">Preguntas Frecuentes</a>
-                <a href="#nosotros" class="hover:text-cyan-400 transition">Nosotros</a>
-                <a href="contact.html" class="hover:text-cyan-400 transition">Contáctanos</a>
-            </div>
-            
-            <!-- Cart button on right -->
-            <button id="cartButton" class="relative hover:text-cyan-400 transition p-2 z-60" aria-label="Carrito">
-                <i class="fas fa-shopping-cart text-xl"></i>
-                <span id="cartBadge" class="cart-badge">0</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu - slides from left with animation -->
-    <div id="mobileMenu" class="mobile-nav">
-        <button class="mobile-menu-close" onclick="closeMobileMenu()">
-            <i class="fas fa-times"></i>
+<!-- Enhanced Navbar - Manteniendo tu estilo -->
+<nav id="navbar" class="navbar-blur sticky top-0 z-50 py-4 transition-all duration-300">
+    <div class="navbar-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <!-- Mobile: left hamburger menu -->
+        <button id="mobileMenuToggle" class="mobile-nav-toggle text-white text-xl hover:text-cyan-400 transition z-60 p-2 rounded-lg hover:bg-cyan-500/10">
+            <i class="fas fa-bars"></i>
         </button>
-        <div class="space-y-6 mt-8">
-            <a href="index.html" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Inicio</a>
+        
+        <!-- Logo - Manteniendo tu estilo exacto -->
+        <a href="index.html" class="logo-futuristic">INTERGIFT.com</a>
+        
+        <!-- Navigation Desktop - Mejorado visualmente -->
+        <div class="desktop-nav items-center gap-8 text-sm ml-8 hidden lg:flex">
+            <a href="index.html" class="nav-link px-4 py-2 rounded-lg transition-all duration-300 hover:bg-cyan-500/10 hover:translate-y-[-2px] text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20">
+                <i class="fas fa-home mr-2 text-cyan-400"></i>Inicio
+            </a>
             
-            <div class="border-b border-slate-700 pb-4">
-                <h3 class="text-cyan-400 font-semibold mb-3 text-lg">Comprar</h3>
-                <div class="space-y-3 ml-4">
-                    <a href="product-listing.html?category=steam" class="block hover:text-cyan-400 transition py-2">Steam Gift Cards</a>
-                    <a href="product-listing.html?category=playstation" class="block hover:text-cyan-400 transition py-2">PlayStation Gift Cards</a>
-                    <a href="product-listing.html?category=xbox" class="block hover:text-cyan-400 transition py-2">Xbox Gift Cards</a>
-                    <a href="product-listing.html?category=razer" class="block hover:text-cyan-400 transition py-2">Razer Gold</a>
-                    <a href="product-listing.html?category=roblox" class="block hover:text-cyan-400 transition py-2">Roblox Gift Cards</a>
-                    <a href="product-listing.html?category=nintendo" class="block hover:text-cyan-400 transition py-2">Nintendo eShop</a>
-                    <a href="product-listing.html?category=apple" class="block hover:text-cyan-400 transition py-2">Apple iTunes</a>
+            <!-- Enhanced Dropdown Comprar CON TODAS LAS TARJETAS -->
+            <div class="dropdown-trigger relative group">
+                <button class="nav-link px-4 py-2 rounded-lg transition-all duration-300 hover:bg-cyan-500/10 hover:translate-y-[-2px] text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-2">
+                    <i class="fas fa-shopping-cart text-cyan-400"></i>
+                    <span>Comprar</span>
+                    <i class="fas fa-chevron-down text-xs transition-transform group-hover:rotate-180 duration-200"></i>
+                </button>
+                <div class="dropdown-menu p-4 space-y-2 min-w-[300px] bg-[#141829] backdrop-blur-sm border border-cyan-500/30 rounded-xl shadow-2xl shadow-cyan-500/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                    <!-- Steam -->
+                    <a href="product-listing.html?category=steam" class="block px-4 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-3 group/item">
+                        <div class="w-8 h-8 bg-gradient-to-br from-cyan-500/20 to-cyan-500/10 rounded-lg flex items-center justify-center border border-cyan-500/30">
+                            <i class="fab fa-steam text-cyan-400"></i>
+                        </div>
+                        <span class="text-sm">Steam Gift Cards</span>
+                    </a>
+                    
+                    <!-- PlayStation -->
+                    <a href="product-listing.html?category=playstation" class="block px-4 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-3 group/item">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-500/20 to-blue-500/10 rounded-lg flex items-center justify-center border border-blue-500/30">
+                            <i class="fab fa-playstation text-blue-400"></i>
+                        </div>
+                        <span class="text-sm">PlayStation Gift Cards</span>
+                    </a>
+                    
+                    <!-- Xbox -->
+                    <a href="product-listing.html?category=xbox" class="block px-4 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-3 group/item">
+                        <div class="w-8 h-8 bg-gradient-to-br from-green-500/20 to-green-500/10 rounded-lg flex items-center justify-center border border-green-500/30">
+                            <i class="fab fa-xbox text-green-400"></i>
+                        </div>
+                        <span class="text-sm">Xbox Gift Cards</span>
+                    </a>
+                    
+                    <!-- Roblox -->
+                    <a href="product-listing.html?category=roblox" class="block px-4 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-3 group/item">
+                        <div class="w-8 h-8 bg-gradient-to-br from-red-500/20 to-red-500/10 rounded-lg flex items-center justify-center border border-red-500/30">
+                            <i class="fas fa-gamepad text-red-400"></i>
+                        </div>
+                        <span class="text-sm">Roblox Gift Cards</span>
+                    </a>
+                    
+                    <!-- Nintendo -->
+                    <a href="product-listing.html?category=nintendo" class="block px-4 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-3 group/item">
+                        <div class="w-8 h-8 bg-gradient-to-br from-red-600/20 to-red-600/10 rounded-lg flex items-center justify-center border border-red-600/30">
+                            <i class="fab fa-nintendo-switch text-red-500"></i>
+                        </div>
+                        <span class="text-sm">Nintendo eShop</span>
+                    </a>
+                    
+                    <!-- iTunes (Apple) -->
+                    <a href="product-listing.html?category=apple" class="block px-4 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-3 group/item">
+                        <div class="w-8 h-8 bg-gradient-to-br from-gray-500/20 to-gray-500/10 rounded-lg flex items-center justify-center border border-gray-500/30">
+                            <i class="fab fa-apple text-gray-300"></i>
+                        </div>
+                        <span class="text-sm">Apple iTunes</span>
+                    </a>
+                    
+                    <!-- Razer Gold -->
+                    <a href="product-listing.html?category=razer" class="block px-4 py-3 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20 flex items-center gap-3 group/item">
+                        <div class="w-8 h-8 bg-gradient-to-br from-green-400/20 to-green-400/10 rounded-lg flex items-center justify-center border border-green-500/30">
+                            <i class="fas fa-dragon text-green-300"></i>
+                        </div>
+                        <span class="text-sm">Razer Gold</span>
+                    </a>
                 </div>
             </div>
             
-            <a href="#faq" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Preguntas Frecuentes</a>
-            <a href="#nosotros" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Nosotros</a>
-            <a href="contact.html" class="block hover:text-cyan-400 transition py-3 text-lg font-medium border-b border-slate-700">Contáctanos</a>
+            <a href="index.html#faq" class="nav-link px-4 py-2 rounded-lg transition-all duration-300 hover:bg-cyan-500/10 hover:translate-y-[-2px] text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20">
+                <i class="fas fa-question-circle mr-2 text-cyan-400"></i>FAQ
+            </a>
+            <a href="index.html#nosotros" class="nav-link px-4 py-2 rounded-lg transition-all duration-300 hover:bg-cyan-500/10 hover:translate-y-[-2px] text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20">
+                <i class="fas fa-users mr-2 text-cyan-400"></i>Nosotros
+            </a>
+            <a href="contact.html" class="nav-link px-4 py-2 rounded-lg transition-all duration-300 hover:bg-cyan-500/10 hover:translate-y-[-2px] text-cyan-100 hover:text-white border border-transparent hover:border-cyan-500/20">
+                <i class="fas fa-envelope mr-2 text-cyan-400"></i>Contacto
+            </a>
         </div>
+        
+        <!-- Enhanced Cart button - Manteniendo tu paleta -->
+        <button id="cartButton" class="relative hover:text-cyan-400 transition p-2 z-60 group">
+            <div class="relative p-3 bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 rounded-full border border-cyan-500/20 group-hover:border-cyan-500/40 transition-all duration-300 shadow-lg shadow-cyan-500/5">
+                <i class="fas fa-shopping-cart text-xl text-cyan-400"></i>
+                <span id="cartBadge" class="cart-badge bg-gradient-to-br from-[#ff006e] to-[#ff006e]/80 shadow-lg shadow-[#ff006e]/25">
+                    0
+                </span>
+            </div>
+        </button>
     </div>
+</nav>
+
+<!-- Enhanced Mobile Menu CON TODAS LAS TARJETAS -->
+<div id="mobileMenu" class="mobile-nav">
+    <button class="mobile-menu-close p-3 rounded-lg hover:bg-cyan-500/10 transition-all duration-200" onclick="closeMobileMenu()">
+        <i class="fas fa-times text-xl text-cyan-400"></i>
+    </button>
+    <div class="space-y-1 mt-16 px-4">
+        <!-- Logo en Mobile Menu -->
+        <div class="text-center mb-8">
+            <div class="logo-futuristic text-3xl mb-2">INTERGIFT.com</div>
+            <p class="text-cyan-300/60 text-sm">Gift Cards Digitales</p>
+        </div>
+        
+        <a href="index.html" class="block py-4 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 border-l-4 border-transparent hover:border-cyan-500 text-cyan-100 hover:text-white flex items-center gap-3 group">
+            <i class="fas fa-home text-cyan-400 w-6 text-lg"></i>
+            <span class="text-lg font-medium">Inicio</span>
+        </a>
+        
+        <div class="pb-4">
+            <h3 class="text-cyan-400 font-semibold mb-4 text-lg flex items-center gap-2 px-6 py-2">
+                <i class="fas fa-shopping-cart"></i>Comprar Gift Cards
+            </h3>
+            <div class="space-y-1 ml-6">
+                <!-- Steam -->
+                <a href="product-listing.html?category=steam" class="block py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-cyan-500/20 to-cyan-500/10 rounded-lg flex items-center justify-center border border-cyan-500/30">
+                        <i class="fab fa-steam text-cyan-400"></i>
+                    </div>
+                    <span>Steam</span>
+                </a>
+                
+                <!-- PlayStation -->
+                <a href="product-listing.html?category=playstation" class="block py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500/20 to-blue-500/10 rounded-lg flex items-center justify-center border border-blue-500/30">
+                        <i class="fab fa-playstation text-blue-400"></i>
+                    </div>
+                    <span>PlayStation</span>
+                </a>
+                
+                <!-- Xbox -->
+                <a href="product-listing.html?category=xbox" class="block py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-green-500/20 to-green-500/10 rounded-lg flex items-center justify-center border border-green-500/30">
+                        <i class="fab fa-xbox text-green-400"></i>
+                    </div>
+                    <span>Xbox</span>
+                </a>
+                
+                <!-- Roblox -->
+                <a href="product-listing.html?category=roblox" class="block py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-red-500/20 to-red-500/10 rounded-lg flex items-center justify-center border border-red-500/30">
+                        <i class="fas fa-gamepad text-red-400"></i>
+                    </div>
+                    <span>Roblox</span>
+                </a>
+                
+                <!-- Nintendo -->
+                <a href="product-listing.html?category=nintendo" class="block py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-red-600/20 to-red-600/10 rounded-lg flex items-center justify-center border border-red-600/30">
+                        <i class="fab fa-nintendo-switch text-red-500"></i>
+                    </div>
+                    <span>Nintendo</span>
+                </a>
+                
+                <!-- iTunes (Apple) -->
+                <a href="product-listing.html?category=apple" class="block py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-gray-500/20 to-gray-500/10 rounded-lg flex items-center justify-center border border-gray-500/30">
+                        <i class="fab fa-apple text-gray-300"></i>
+                    </div>
+                    <span>Apple iTunes</span>
+                </a>
+                
+                <!-- Razer Gold -->
+                <a href="product-listing.html?category=razer" class="block py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 text-cyan-100 hover:text-white flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-green-400/20 to-green-400/10 rounded-lg flex items-center justify-center border border-green-500/30">
+                        <i class="fas fa-dragon text-green-300"></i>
+                    </div>
+                    <span>Razer Gold</span>
+                </a>
+            </div>
+        </div>
+        
+        <a href="index.html#faq" class="block py-4 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 border-l-4 border-transparent hover:border-cyan-500 text-cyan-100 hover:text-white flex items-center gap-3">
+            <i class="fas fa-question-circle text-cyan-400 w-6 text-lg"></i>
+            <span class="text-lg font-medium">Preguntas Frecuentes</span>
+        </a>
+        
+        <a href="index.html#nosotros" class="block py-4 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 border-l-4 border-transparent hover:border-cyan-500 text-cyan-100 hover:text-white flex items-center gap-3">
+            <i class="fas fa-users text-cyan-400 w-6 text-lg"></i>
+            <span class="text-lg font-medium">Nosotros</span>
+        </a>
+        
+        <a href="contact.html" class="block py-4 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-500/10 border-l-4 border-transparent hover:border-cyan-500 text-cyan-100 hover:text-white flex items-center gap-3">
+            <i class="fas fa-envelope text-cyan-400 w-6 text-lg"></i>
+            <span class="text-lg font-medium">Contáctanos</span>
+        </a>
+    </div>
+</div>
 
     <!-- Hero Section -->
     <section class="hero" style="background-image: url('img/fondo-principal.jpg');">
@@ -652,8 +786,8 @@
     <section class="section bg-slate-800 bg-opacity-30" id="nosotros">
         <div class="max-w-4xl mx-auto text-center">
             <h2 class="text-3xl font-bold mb-6">Sobre INTERGIFT</h2>
-            <p class="text-slate-400 mb-6">Somos la plataforma de confianza para comprar y vender tarjetas de regalo digitales. Nuestro compromiso es proporcionar la mejor experiencia de compra con entrega instantánea, seguridad garantizada y soporte excepcional.</p>
-            <p class="text-slate-400">Desde 2025, INTERGIFT ha servido a miles de clientes satisfechos en toda la región, ofreciendo las mejores tarjetas de los juegos y plataformas más populares.</p>
+            <p class="text-slate-400 mb-6">Somos la plataforma de confianza para comprar tarjetas de regalo digitales. Nuestro compromiso es proporcionar la mejor experiencia de compra con entrega instantánea, seguridad garantizada y soporte excepcional.</p>
+            <p class="text-slate-400">Desde 2023, INTERGIFT ha servido a miles de clientes satisfechos en toda la región, ofreciendo las mejores tarjetas de los juegos y plataformas más populares.</p>
         </div>
     </section>
 
@@ -675,13 +809,13 @@
                     <p class="flex items-center justify-center lg:justify-start gap-3">
                         <i class="fas fa-whatsapp text-cyan-400 text-lg flex-shrink-0"></i>
                         <a href="https://wa.me/598919870310" class="hover:text-cyan-400 transition hover:underline break-words">
-                            +598 91 987 0310
+                            +598 099 915 794
                         </a>
                     </p>
                     <p class="flex items-center justify-center lg:justify-start gap-3">
                         <i class="fas fa-envelope text-cyan-400 text-lg flex-shrink-0"></i>
                         <a href="mailto:ventas@intergift.com" class="hover:text-cyan-400 transition hover:underline break-words">
-                            ventas@intergift.com
+                            oficialintergift@gmail.com
                         </a>
                     </p>
                 </div>
@@ -801,6 +935,30 @@
         </div>
     </div>
 </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="sidebar">
+        <div class="p-6 border-b border-slate-700 flex items-center justify-between sticky top-0 bg-slate-900">
+            <h2 class="text-xl font-bold">Tu Carrito</h2>
+            <button id="closeCart" class="text-slate-400 hover:text-white transition">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div id="cartItemsContainer" class="p-6">
+            <p class="text-slate-400 text-center py-8">Tu carrito está vacío</p>
+        </div>
+        <div class="border-t border-slate-700 p-6 sticky bottom-0 bg-slate-900">
+            <div class="flex justify-between mb-4">
+                <span>Subtotal:</span>
+                <span id="cartSubtotal">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn-cta text-white w-full py-3 rounded-lg font-semibold block text-center">
+                Proceder al pago
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 
     <script>
         // Mobile menu functionality

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pago fallido - INTERGIFT">
+    <title>Pago Fallido - INTERGIFT.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary: #00d9ff;
+            --accent: #ff006e;
+            --dark-bg: #0a0e27;
+            --dark-card: #141829;
+            --text-light: #ffffff;
+            --text-muted: #b0b8c1;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        .navbar-blur {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+            transition: all 0.3s ease;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .logo-futuristic {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00d9ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            margin-bottom: 0;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #000;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.4);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            border-top: 1px solid rgba(0, 217, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(0, 217, 255, 0.03) 10px,
+                    rgba(0, 217, 255, 0.03) 20px
+                );
+            pointer-events: none;
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .error-icon {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+        
+        @media (max-width: 770px) {
+            .logo-futuristic {
+                font-size: 32px;
+            }
+        }
+        
+        @media (min-width: 771px) and (max-width: 1010px) {
+            .logo-futuristic {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar-blur sticky top-0 z-50 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <a href="index.html" class="logo-futuristic">INTERGIFT.com</a>
+            
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="min-h-screen flex items-center justify-center px-4 py-16">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="error-icon">
+                <i class="fas fa-times text-white text-3xl"></i>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-red-400">
+                Pago Fallido
+            </h1>
+            
+            <div class="bg-slate-800 rounded-lg border border-red-500 border-opacity-30 p-8 mb-8">
+                <div class="space-y-4 text-left">
+                    <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                        <span class="text-slate-400">Estado del pago:</span>
+                        <span class="text-red-400 font-semibold">Rechazado</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-slate-700">
+                        <span class="text-slate-400">Fecha y hora:</span>
+                        <span class="text-slate-300" id="paymentDate"></span>
+                    </div>
+                    <div class="flex justify-between items-center py-3">
+                        <span class="text-slate-400">ID de transacción:</span>
+                        <span class="text-cyan-400 text-sm font-mono" id="transactionId">Cargando...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 bg-opacity-50 rounded-lg p-6 mb-8 border border-red-500 border-opacity-20">
+                <h3 class="text-lg font-bold mb-4 text-red-400">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Posibles causas
+                </h3>
+                <ul class="text-slate-300 text-left space-y-3">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-credit-card text-red-400 mt-1 flex-shrink-0"></i>
+                        <span>Fondos insuficientes en la cuenta</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-ban text-red-400 mt-1 flex-shrink-0"></i>
+                        <span>La transacción fue rechazada por tu banco</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-shield-alt text-red-400 mt-1 flex-shrink-0"></i>
+                        <span>Problemas de seguridad con el método de pago</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-clock text-red-400 mt-1 flex-shrink-0"></i>
+                        <span>Tiempo de espera agotado</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="checkout.html" class="btn-primary px-8 py-4 rounded-lg font-semibold text-lg">
+                    <i class="fas fa-redo mr-2"></i>Reintentar Pago
+                </a>
+                <a href="contact.html" class="bg-slate-700 hover:bg-slate-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition">
+                    <i class="fas fa-headset mr-2"></i>Contactar Soporte
+                </a>
+            </div>
+
+            <div class="mt-8 p-4 bg-red-500 bg-opacity-10 rounded-lg border border-red-500 border-opacity-20">
+                <p class="text-red-400 text-sm">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <strong>Importante:</strong> No se ha realizado ningún cargo a tu cuenta. Puedes intentar nuevamente con otro método de pago.
+                </p>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+<footer class="footer py-12 md:py-16 px-4">
+    <div class="footer-content max-w-7xl mx-auto">
+        <!-- Grid optimizado para tablets -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-10 xl:gap-12 mb-10 md:mb-12">
+            <!-- Sección Principal - Mejorada para tablets -->
+            <div class="text-center lg:text-left lg:col-span-1">
+                <div class="logo-futuristic mb-4 text-2xl sm:text-3xl lg:text-4xl leading-tight">INTERGIFT.com</div>
+                <p class="text-slate-400 text-sm lg:text-base mb-6 leading-relaxed max-w-xl mx-auto lg:mx-0 lg:max-w-none">
+                    Tu tienda de Gift Cards digitales con entrega instantánea.
+                </p>
+                <!-- Updated legal statement and increased reputation image size to 180px width -->
+                <p class="text-slate-400 text-sm mb-4">Somos una empresa establecida en Uruguay.</p>
+                <img src="img/reputacion.png" alt="Reputación Mercado Libre" class="w-44 mx-auto lg:mx-0 mb-6">
+                <div class="space-y-3 text-sm lg:text-base text-slate-400">
+                    <p class="flex items-center justify-center lg:justify-start gap-3">
+                        <i class="fas fa-whatsapp text-cyan-400 text-lg flex-shrink-0"></i>
+                        <a href="https://wa.me/598919870310" class="hover:text-cyan-400 transition hover:underline break-words">
+                            +598 099 915 794
+                        </a>
+                    </p>
+                    <p class="flex items-center justify-center lg:justify-start gap-3">
+                        <i class="fas fa-envelope text-cyan-400 text-lg flex-shrink-0"></i>
+                        <a href="mailto:ventas@intergift.com" class="hover:text-cyan-400 transition hover:underline break-words">
+                            oficialintergift@gmail.com
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Menú - Sección 2 - OCULTO EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+            <div class="hidden lg:block text-center lg:text-left">
+                <h4 class="font-bold mb-4 lg:mb-6 text-base lg:text-lg text-cyan-400">Menú</h4>
+                <ul class="space-y-2 lg:space-y-3 text-sm lg:text-base text-slate-400">
+                    <li>
+                        <a href="index.html" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#catalogo" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Comprar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#faq" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Preguntas Frecuentes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#nosotros" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Nosotros
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Contáctanos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Gift Cards - Sección 3 - OCULTO EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+            <div class="hidden lg:block text-center lg:text-left">
+                <h4 class="font-bold mb-4 lg:mb-6 text-base lg:text-lg text-cyan-400">Gift Cards</h4>
+                <ul class="space-y-2 lg:space-y-3 text-sm lg:text-base text-slate-400">
+                    <li>
+                        <a href="product-listing.html?category=playstation" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            PlayStation
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=playstation-plus" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            PlayStation Plus
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=steam" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Steam
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=apple" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            iTunes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Más Tarjetas - Sección 4 - OCULTO EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+            <div class="hidden lg:block text-center lg:text-left">
+                <h4 class="font-bold mb-4 lg:mb-6 text-base lg:text-lg text-cyan-400">Más Tarjetas</h4>
+                <ul class="space-y-2 lg:space-y-3 text-sm lg:text-base text-slate-400">
+                    <li>
+                        <a href="product-listing.html?category=nintendo" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Nintendo
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=xbox" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Xbox
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=razer" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Razer Gold
+                        </a>
+                    </li>
+                    <li>
+                        <a href="product-listing.html?category=roblox" class="hover:text-cyan-400 transition hover:underline block py-1 md:py-2">
+                            Roblox
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Línea separadora - OCULTA EN MÓVIL Y TABLET, VISIBLE EN LG+ -->
+        <div class="border-t border-cyan-500 border-opacity-20 pt-6 lg:pt-8 hidden lg:block"></div>
+
+        <!-- Sección inferior con redes sociales -->
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6 pt-0 lg:pt-8">
+            <!-- Copyright -->
+            <p class="text-slate-400 text-sm lg:text-base text-center lg:text-left order-2 lg:order-1">
+                INTERGIFT © 2025 - Todos los derechos reservados.
+            </p>
+            
+            <!-- Redes Sociales -->
+            <div class="flex gap-4 lg:gap-6 order-1 lg:order-2 mb-4 lg:mb-0">
+                <a href="https://wa.me/+59898026884" class="text-slate-400 hover:text-cyan-400 transition transform hover:scale-110 duration-200" 
+                   aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp text-lg lg:text-xl"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Información adicional solo para móvil y tablet -->
+        <div class="mt-6 text-center lg:hidden">
+            <p class="text-slate-500 text-xs">
+                Entrega instantánea • Soporte 24/7 • Pagos seguros
+            </p>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // Mostrar fecha y hora actual
+        document.getElementById('paymentDate').textContent = new Date().toLocaleString('es-ES');
+        
+        // Simular ID de transacción
+        document.getElementById('transactionId').textContent = 'MP-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+    </script>
+</body>
+</html>

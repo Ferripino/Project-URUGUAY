@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - INTERGIFT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #0f172a; color: white; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center px-4">
+        <div class="max-w-md w-full bg-slate-800 rounded-lg border border-cyan-500 border-opacity-30 p-8">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-cyan-400 mb-2">INTERGIFT Admin</h1>
+                <p class="text-slate-400">Panel de administración</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold mb-2 text-slate-300">Contraseña</label>
+                    <input type="password" id="adminPassword" 
+                           class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-500"
+                           placeholder="Ingresa la contraseña de administración"
+                           required>
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-3 px-4 rounded-lg transition">
+                    <i class="fas fa-lock mr-2"></i>Acceder al Panel
+                </button>
+            </form>
+            
+            <div id="loginError" class="mt-4 p-3 bg-red-500 bg-opacity-20 border border-red-500 border-opacity-30 rounded-lg hidden">
+                <p class="text-red-300 text-sm text-center">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Contraseña incorrecta
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (hidden until login) -->
+    <div id="adminPanel" class="hidden">
+        <!-- Header -->
+        <header class="bg-slate-900 border-b border-cyan-500 border-opacity-20">
+            <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-cyan-400">INTERGIFT Admin Panel</h1>
+                    <p class="text-slate-400 text-sm" id="lastUpdate">Última actualización: --</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="refreshOrders()" class="bg-cyan-600 hover:bg-cyan-700 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-sync-alt mr-2"></i>Actualizar
+                    </button>
+                    <button onclick="logout()" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Salir
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-slate-800 rounded-lg p-4 border border-cyan-500 border-opacity-20">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Total Pedidos</p>
+                            <p class="text-2xl font-bold text-cyan-400" id="totalOrders">0</p>
+                        </div>
+                        <i class="fas fa-shopping-bag text-cyan-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-4 border border-green-500 border-opacity-20">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Pendientes</p>
+                            <p class="text-2xl font-bold text-green-400" id="pendingOrders">0</p>
+                        </div>
+                        <i class="fas fa-clock text-green-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-4 border border-blue-500 border-opacity-20">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Completados</p>
+                            <p class="text-2xl font-bold text-blue-400" id="completedOrders">0</p>
+                        </div>
+                        <i class="fas fa-check-circle text-blue-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-4 border border-purple-500 border-opacity-20">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-slate-400 text-sm">Ingresos Totales</p>
+                            <p class="text-2xl font-bold text-purple-400" id="totalRevenue">$0 UYU</p>
+                        </div>
+                        <i class="fas fa-dollar-sign text-purple-400 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Container -->
+            <div id="ordersContainer" class="space-y-6">
+                <div class="text-center py-12">
+                    <i class="fas fa-shopping-cart text-slate-600 text-4xl mb-4"></i>
+                    <p class="text-slate-400">Cargando pedidos...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN
+        const ADMIN_PASSWORD = "InterGift2025!"; // Cambia esta contraseña
+        const ORDERS_KEY = 'intergift_completed_orders';
+
+        // Login System
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                loadOrders();
+                startAutoRefresh();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        });
+
+        function logout() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('loginError').classList.add('hidden');
+            stopAutoRefresh();
+        }
+
+        // Orders Management
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+            const container = document.getElementById('ordersContainer');
+            
+            updateStats(orders);
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-inbox text-slate-600 text-4xl mb-4"></i>
+                        <p class="text-slate-400 text-lg">No hay pedidos completados</p>
+                        <p class="text-slate-500 text-sm mt-2">Los pedidos aparecerán aquí cuando los clientes completen sus pagos</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Mostrar órdenes más recientes primero
+            const sortedOrders = orders.sort((a, b) => new Date(b.paymentDate) - new Date(a.paymentDate));
+            
+            container.innerHTML = sortedOrders.map((order, index) => `
+                <div class="bg-slate-800 rounded-lg border ${order.status === 'completed' ? 'border-green-500' : 'border-cyan-500'} border-opacity-30 p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-cyan-400">Pedido #${order.id}</h3>
+                            <p class="text-slate-400">
+                                <i class="fas fa-calendar mr-1"></i>
+                                ${new Date(order.paymentDate).toLocaleString('es-ES')}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold ${
+                                order.status === 'completed' ? 'bg-green-500' : 'bg-cyan-500'
+                            }">
+                                ${order.status === 'completed' ? 'ENVIADO' : 'PENDIENTE'}
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold bg-purple-500">
+                                $${order.total} UYU
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Information -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-slate-700 rounded-lg p-4">
+                            <h4 class="font-semibold text-slate-300 mb-3 flex items-center">
+                                <i class="fas fa-user mr-2 text-cyan-400"></i>Información del Cliente
+                            </h4>
+                            <div class="space-y-2 text-sm">
+                                <p><strong class="text-slate-300">Nombre:</strong> ${order.customer.name}</p>
+                                <p><strong class="text-slate-300">Email:</strong> 
+                                    <a href="mailto:${order.customer.email}" class="text-cyan-400 hover:underline">${order.customer.email}</a>
+                                </p>
+                                <p><strong class="text-slate-300">Teléfono:</strong> 
+                                    <a href="tel:${order.customer.phone}" class="text-cyan-400 hover:underline">${order.customer.phone}</a>
+                                </p>
+                                <p><strong class="text-slate-300">Dirección:</strong> ${order.customer.address}</p>
+                                <p><strong class="text-slate-300">Ciudad:</strong> ${order.customer.city}, ${order.customer.state}</p>
+                                <p><strong class="text-slate-300">Código Postal:</strong> ${order.customer.zipCode}</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-700 rounded-lg p-4">
+                            <h4 class="font-semibold text-slate-300 mb-3 flex items-center">
+                                <i class="fas fa-shopping-bag mr-2 text-cyan-400"></i>Productos Comprados
+                            </h4>
+                            <div class="space-y-3">
+                                ${order.items.map(item => `
+                                    <div class="flex justify-between items-center py-2 border-b border-slate-600 last:border-b-0">
+                                        <div class="flex-1">
+                                            <p class="font-medium text-slate-200">${item.title}</p>
+                                            <p class="text-xs text-slate-400">
+                                                ${item.platform} • USD ${item.denomination} • ${item.quantity}x
+                                            </p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-semibold text-cyan-400">$${item.price * item.quantity} UYU</p>
+                                            <p class="text-xs text-slate-400">$${item.price} c/u</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex justify-between items-center border-t border-slate-700 pt-4">
+                        <div class="text-sm text-slate-400">
+                            <p><strong>ID de Transacción:</strong> ${order.transactionId}</p>
+                            ${order.completedAt ? `
+                                <p><strong>Enviado el:</strong> ${new Date(order.completedAt).toLocaleString('es-ES')}</p>
+                            ` : ''}
+                        </div>
+                        
+                        ${order.status !== 'completed' ? `
+                            <div class="flex gap-2">
+                                <button onclick="markOrderCompleted('${order.id}')" 
+                                        class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition font-semibold">
+                                    <i class="fas fa-check mr-2"></i>Marcar como Enviado
+                                </button>
+                                <button onclick="contactCustomer('${order.customer.email}', '${order.customer.phone}')" 
+                                        class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                                    <i class="fas fa-envelope mr-2"></i>Contactar
+                                </button>
+                            </div>
+                        ` : `
+                            <span class="text-green-400 font-semibold">
+                                <i class="fas fa-check-circle mr-2"></i>ENTREGADO
+                            </span>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats(orders) {
+            const total = orders.length;
+            const pending = orders.filter(o => o.status !== 'completed').length;
+            const completed = orders.filter(o => o.status === 'completed').length;
+            const revenue = orders.reduce((sum, order) => sum + order.total, 0);
+            
+            document.getElementById('totalOrders').textContent = total;
+            document.getElementById('pendingOrders').textContent = pending;
+            document.getElementById('completedOrders').textContent = completed;
+            document.getElementById('totalRevenue').textContent = `$${revenue} UYU`;
+            document.getElementById('lastUpdate').textContent = `Última actualización: ${new Date().toLocaleString('es-ES')}`;
+        }
+
+        function markOrderCompleted(orderId) {
+            const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+            const orderIndex = orders.findIndex(o => o.id === orderId);
+            
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'completed';
+                orders[orderIndex].completedAt = new Date().toISOString();
+                localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+                loadOrders();
+                
+                // Mostrar notificación
+                showNotification('Pedido marcado como enviado', 'success');
+            }
+        }
+
+        function contactCustomer(email, phone) {
+            // Abrir WhatsApp o Email
+            const whatsappUrl = `https://wa.me/${phone.replace(/\D/g, '')}`;
+            const emailUrl = `mailto:${email}`;
+            
+            if (confirm(`¿Contactar al cliente?\n\nEmail: ${email}\nTeléfono: ${phone}\n\n¿Abrir WhatsApp?`)) {
+                window.open(whatsappUrl, '_blank');
+            } else {
+                window.open(emailUrl, '_blank');
+            }
+        }
+
+        function refreshOrders() {
+            loadOrders();
+            showNotification('Pedidos actualizados', 'info');
+        }
+
+        // Auto-refresh cada 30 segundos
+        let refreshInterval;
+        function startAutoRefresh() {
+            refreshInterval = setInterval(refreshOrders, 30000);
+        }
+
+        function stopAutoRefresh() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            // Crear notificación temporal
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-white font-semibold z-50 ${
+                type === 'success' ? 'bg-green-500' : 'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        // Proteger la página con password
+        if (window.location.hostname === 'admin.intergiftuy.com') {
+            document.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('adminPassword').focus();
+            });
+        }
+    </script>
+</body>
+</html>

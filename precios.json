@@ -1,0 +1,64 @@
+{
+  "steam": [
+    { "denominacion": 5, "precio_uyu": 275 },
+    { "denominacion": 10, "precio_uyu": 550 },
+    { "denominacion": 20, "precio_uyu": 1115 },
+    { "denominacion": 25, "precio_uyu": 1474 },
+    { "denominacion": 50, "precio_uyu": 2750 },
+    { "denominacion": 100, "precio_uyu": 5799 }
+  ],
+  "nintendo": [
+    { "denominacion": 5, "precio_uyu": 245 },
+    { "denominacion": 10, "precio_uyu": 499 },
+    { "denominacion": 20, "precio_uyu": 990 },
+    { "denominacion": 35, "precio_uyu": 1735 },
+    { "denominacion": 45, "precio_uyu": 2273 },
+    { "denominacion": 50, "precio_uyu": 2499 },
+    { "denominacion": 99, "precio_uyu": 5200 }
+  ],
+  "itunes": [
+    { "denominacion": 5, "precio_uyu": 260 },
+    { "denominacion": 10, "precio_uyu": 520 },
+    { "denominacion": 15, "precio_uyu": 780 },
+    { "denominacion": 20, "precio_uyu": 1010 },
+    { "denominacion": 25, "precio_uyu": 1280 },
+    { "denominacion": 50, "precio_uyu": 2545 },
+    { "denominacion": 100, "precio_uyu": 5150 }
+  ],
+  "playstation": [
+    { "denominacion": 5, "precio_uyu": 295 },
+    { "denominacion": 10, "precio_uyu": 505 },
+    { "denominacion": 15, "precio_uyu": 926 },
+    { "denominacion": 20, "precio_uyu": 1230 },
+    { "denominacion": 25, "precio_uyu": 1263 },
+    { "denominacion": 50, "precio_uyu": 2560 },
+    { "denominacion": 100, "precio_uyu": 5125 }
+  ],
+  "roblox": [
+    { "denominacion": 5, "precio_uyu": 307 },
+    { "denominacion": 10, "precio_uyu": 499 },
+    { "denominacion": 15, "precio_uyu": 885 },
+    { "denominacion": 20, "precio_uyu": 1080 },
+    { "denominacion": 25, "precio_uyu": 1250 },
+    { "denominacion": 50, "precio_uyu": 2499 },
+    { "denominacion": 100, "precio_uyu": 5399 }
+  ],
+  "razer_gold": [
+    { "denominacion": 5, "precio_uyu": 265 },
+    { "denominacion": 10, "precio_uyu": 515 },
+    { "denominacion": 15, "precio_uyu": 785 },
+    { "denominacion": 20, "precio_uyu": 1000 },
+    { "denominacion": 25, "precio_uyu": 1270 },
+    { "denominacion": 50, "precio_uyu": 2625 },
+    { "denominacion": 100, "precio_uyu": 5100 }
+  ],
+  "xbox": [
+    { "denominacion": 5, "precio_uyu": 259 },
+    { "denominacion": 10, "precio_uyu": 500 },
+    { "denominacion": 15, "precio_uyu": 757 },
+    { "denominacion": 20, "precio_uyu": 1010 },
+    { "denominacion": 25, "precio_uyu": 1247 },
+    { "denominacion": 50, "precio_uyu": 2499 },
+    { "denominacion": 100, "precio_uyu": 5099 }
+  ]
+}
