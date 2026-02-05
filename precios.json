@@ -35,13 +35,13 @@
     { "denominacion": 100, "precio_uyu": 5125 }
   ],
   "roblox": [
-    { "denominacion": 5, "precio_uyu": 307 },
-    { "denominacion": 10, "precio_uyu": 499 },
-    { "denominacion": 15, "precio_uyu": 885 },
-    { "denominacion": 20, "precio_uyu": 1080 },
-    { "denominacion": 25, "precio_uyu": 1250 },
-    { "denominacion": 50, "precio_uyu": 2499 },
-    { "denominacion": 100, "precio_uyu": 5399 }
+    { "denominacion": 5, "precio_uyu": 349 },
+    { "denominacion": 10, "precio_uyu": 529 },
+    { "denominacion": 15, "precio_uyu": 979 },
+    { "denominacion": 20, "precio_uyu": 1129 },
+    { "denominacion": 25, "precio_uyu": 1429 },
+    { "denominacion": 50, "precio_uyu": 2659 },
+    { "denominacion": 100, "precio_uyu": 4949 }
   ],
   "razer_gold": [
     { "denominacion": 5, "precio_uyu": 265 },
